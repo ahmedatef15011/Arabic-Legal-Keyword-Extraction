@@ -1,0 +1,23 @@
+# Local Python environment and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Notebook checkpoints and operating-system files
+.ipynb_checkpoints/
+.DS_Store
+
+# Downloaded dataset and generated processed records
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Local presentation materials, reports, examples, and report builder
+reports/
+src/build_report.py

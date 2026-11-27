@@ -12,12 +12,4 @@ htmlcov/
 .ipynb_checkpoints/
 .DS_Store
 
-# Downloaded dataset and generated processed records
-data/raw/*
-data/processed/*
-!data/raw/.gitkeep
-!data/processed/.gitkeep
 
-# Local presentation materials, reports, examples, and report builder
-reports/
-src/build_report.py

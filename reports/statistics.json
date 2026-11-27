@@ -1,0 +1,73 @@
+{
+  "rows": 3170,
+  "columns": [
+    "الموضوعات",
+    "الملخص",
+    "النص",
+    "التصنيف_العربي",
+    "Category_English"
+  ],
+  "blank_cells": {
+    "الموضوعات": 0,
+    "الملخص": 0,
+    "النص": 0,
+    "التصنيف_العربي": 0,
+    "Category_English": 0
+  },
+  "exact_duplicate_rows": 11,
+  "duplicate_normalized_summaries": 18,
+  "usable_unique_summaries": 3152,
+  "categories": 47,
+  "full_texts_at_excel_character_limit": 79,
+  "reference_fields_containing_summary_marker": 9,
+  "lengths_arabic_tokens": {
+    "الملخص": {
+      "count": 3170.0,
+      "mean": 128.04511041009465,
+      "std": 208.6605425322405,
+      "min": 5.0,
+      "50%": 105.0,
+      "90%": 192.0,
+      "95%": 227.0,
+      "max": 4844.0
+    },
+    "النص": {
+      "count": 3170.0,
+      "mean": 1596.6981072555204,
+      "std": 1207.2205260748387,
+      "min": 5.0,
+      "50%": 1248.0,
+      "90%": 3312.4999999999995,
+      "95%": 4305.049999999992,
+      "max": 5779.0
+    }
+  },
+  "split_counts": {
+    "train": 2206,
+    "dev": 473,
+    "test": 473
+  },
+  "seed": 42,
+  "dev_macro_exact_match": {
+    "5": {
+      "precision": 0.009302325581395352,
+      "recall": 0.008849442781789504,
+      "f1": 0.00872689678186507
+    },
+    "10": {
+      "precision": 0.0073995771670190315,
+      "recall": 0.014354661077705475,
+      "f1": 0.009462687015786592
+    }
+  },
+  "dev_gold_present_in_summary_fraction": 0.09889742733043769,
+  "dev_gold_candidate_coverage_fraction": 0.07818242565987303,
+  "sha256": "06f7801a9a5b4b6fb53302102f146155836fc8a96237320813883f59e7355e69",
+  "versions": {
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2",
+    "matplotlib": "3.10.9",
+    "openpyxl": "3.1.5"
+  },
+  "python": "3.10.13"
+}

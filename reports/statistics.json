@@ -15,20 +15,21 @@
     "Category_English": 0
   },
   "exact_duplicate_rows": 11,
-  "duplicate_normalized_summaries": 18,
-  "usable_unique_summaries": 3152,
+  "summary_headings_removed": 1984,
+  "duplicate_normalized_summaries": 22,
+  "usable_unique_summaries": 3148,
   "categories": 47,
   "full_texts_at_excel_character_limit": 79,
   "reference_fields_containing_summary_marker": 9,
   "lengths_arabic_tokens": {
     "الملخص": {
       "count": 3170.0,
-      "mean": 128.04511041009465,
-      "std": 208.6605425322405,
+      "mean": 127.4192429022082,
+      "std": 208.6839691938026,
       "min": 5.0,
-      "50%": 105.0,
-      "90%": 192.0,
-      "95%": 227.0,
+      "50%": 104.0,
+      "90%": 191.0,
+      "95%": 226.0,
       "max": 4844.0
     },
     "النص": {
@@ -43,25 +44,45 @@
     }
   },
   "split_counts": {
-    "train": 2206,
-    "dev": 473,
-    "test": 473
+    "train": 2204,
+    "dev": 472,
+    "test": 472
   },
   "seed": 42,
   "dev_macro_exact_match": {
-    "5": {
-      "precision": 0.009302325581395352,
-      "recall": 0.008849442781789504,
-      "f1": 0.00872689678186507
+    "tfidf": {
+      "5": {
+        "precision": 0.008898305084745765,
+        "recall": 0.008377204245848313,
+        "f1": 0.008271213250026808
+      },
+      "10": {
+        "precision": 0.007415254237288139,
+        "recall": 0.014332107393548071,
+        "f1": 0.00945919459185582
+      }
     },
-    "10": {
-      "precision": 0.0073995771670190315,
-      "recall": 0.014354661077705475,
-      "f1": 0.009462687015786592
+    "frequency": {
+      "5": {
+        "precision": 0.012711864406779667,
+        "recall": 0.01491987211034338,
+        "f1": 0.013164942402230541
+      },
+      "10": {
+        "precision": 0.011864406779661009,
+        "recall": 0.029034864932963315,
+        "f1": 0.01620681222906077
+      }
     }
   },
-  "dev_gold_present_in_summary_fraction": 0.09889742733043769,
-  "dev_gold_candidate_coverage_fraction": 0.07818242565987303,
+  "dev_gold_present_in_summary_fraction": 0.09899665551839465,
+  "dev_gold_candidate_coverage_fraction": 0.0782608695652174,
+  "dev_gold_total": 2990,
+  "dev_gold_rankable": 225,
+  "dev_gold_found_in_top_10": {
+    "tfidf": 35,
+    "frequency": 56
+  },
   "sha256": "06f7801a9a5b4b6fb53302102f146155836fc8a96237320813883f59e7355e69",
   "versions": {
     "pandas": "2.3.3",
@@ -69,5 +90,5 @@
     "matplotlib": "3.10.9",
     "openpyxl": "3.1.5"
   },
-  "python": "3.10.13"
+  "python": "3.10.22"
 }

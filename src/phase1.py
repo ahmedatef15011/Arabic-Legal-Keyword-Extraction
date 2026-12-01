@@ -10,7 +10,7 @@ import pandas as pd
 from .plots import plot_exploration
 from .evaluation import evaluate
 from sklearn.model_selection import train_test_split
-from .preprocess import tokens, references
+from .preprocess import tokens, references, strip_heading
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -34,19 +34,31 @@ def main():
     out = ROOT / "reports"
     figs = out / "figures"
     figs.mkdir(parents=True, exist_ok=True)
+    # The split is drawn before heading removal so that cases keep their original
+    # set, and validation cases already inspected never move into the test set.
+    original_keys = df["الملخص"].map(lambda x: " ".join(tokens(x)))
+    cleaned = df["الملخص"].map(strip_heading)
+    headings_removed = int(cleaned.ne(df["الملخص"]).sum())
+    duplicate_rows = int(df.duplicated().sum())
+    df["الملخص"] = cleaned
     lengths = {c: df[c].map(lambda x: len(tokens(x))) for c in ["الملخص", "النص"]}
     keys = df["الملخص"].map(lambda x: " ".join(tokens(x)))
-    valid = keys.ne("") & df["الموضوعات"].map(lambda x: bool(references(x)))
+    has_references = df["الموضوعات"].map(lambda x: bool(references(x)))
+    valid = keys.ne("") & has_references
     usable = df.loc[eligible_rows(keys, valid)].copy()
+    drawn = eligible_rows(original_keys, original_keys.ne("") & has_references)
     train, rest = train_test_split(
-        usable.index.to_numpy(), test_size=0.3, random_state=42
+        drawn.to_numpy(), test_size=0.3, random_state=42
     )
     validation, test = train_test_split(rest, test_size=0.5, random_state=42)
     split = {
         int(i): name
         for name, idx in [("train", train), ("dev", validation), ("test", test)]
         for i in idx
+        if i in usable.index
     }
+    train = [i for i in split if split[i] == "train"]
+    validation = [i for i in split if split[i] == "dev"]
     validation_stats, examples = evaluate(df.loc[train, "الملخص"], df.loc[validation])
     stats = {
         "rows": len(df),
@@ -54,7 +66,8 @@ def main():
         "blank_cells": {
             c: int(df[c].astype(str).str.strip().eq("").sum()) for c in expected
         },
-        "exact_duplicate_rows": int(df.duplicated().sum()),
+        "exact_duplicate_rows": duplicate_rows,
+        "summary_headings_removed": headings_removed,
         "duplicate_normalized_summaries": int(keys.duplicated().sum()),
         "usable_unique_summaries": len(usable),
         "categories": int(df.Category_English.nunique()),

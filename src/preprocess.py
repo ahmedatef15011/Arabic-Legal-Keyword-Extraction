@@ -1,4 +1,4 @@
-"""Arabic normalization and phrase boundaries for the TF-IDF baseline."""
+"""Arabic normalization and phrase boundaries for keyword ranking."""
 
 import re
 import unicodedata
@@ -7,6 +7,7 @@ STOPWORDS = set(
     "في من إلى الى على عن أن ان إن ما هو هي هذا هذه ذلك تلك التي الذي و أو او ثم مع قد كان كانت تم بين عند حيث".split()
 )
 DIACRITICS = re.compile(r"[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed]")
+HEADING = re.compile(r"^\s*الملخص(?![\u0621-\u064a])[\s:\-–—]*")
 ARABIC = re.compile(r"[\u0621-\u063a\u0641-\u064a]+")
 
 
@@ -16,6 +17,11 @@ def normalize(text):
     return text.translate(
         str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا", "ى": "ي"})
     )
+
+
+def strip_heading(text):
+    """Remove the leftover "الملخص" heading from the start of a raw summary."""
+    return HEADING.sub("", str(text))
 
 
 def tokens(text):

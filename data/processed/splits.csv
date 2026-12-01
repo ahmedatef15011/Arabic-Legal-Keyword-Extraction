@@ -4,9 +4,7 @@ source_excel_row,split
 4,train
 5,train
 6,train
-7,train
 8,train
-9,dev
 10,train
 11,train
 12,train
@@ -79,7 +77,6 @@ source_excel_row,split
 79,train
 80,train
 81,train
-82,test
 83,train
 84,train
 85,train
@@ -155,7 +152,6 @@ source_excel_row,split
 155,train
 156,train
 157,train
-158,train
 159,test
 160,train
 161,train

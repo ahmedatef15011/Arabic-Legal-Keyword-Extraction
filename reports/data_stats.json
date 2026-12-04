@@ -1,0 +1,49 @@
+{
+  "sha256": {
+    "alcd.xlsx": "06f7801a9a5b4b6fb53302102f146155836fc8a96237320813883f59e7355e69",
+    "bog.xlsx": "e88c047d3b6a5f03b31f489725e0ad92c2ee3dc8381e53f1c8aa77578f19c90e"
+  },
+  "raw_rows": {
+    "alcd": 3170,
+    "bog": 9699
+  },
+  "dropped_short_summary": {
+    "alcd": 20,
+    "bog": 7
+  },
+  "dropped_alcd_no_keyphrases": 24,
+  "dropped_exact_duplicates": {
+    "alcd": 22,
+    "bog": 1385
+  },
+  "dropped_bog_near_duplicates_of_alcd": 916,
+  "near_duplicate_groups_size_gt1": 26,
+  "dropped_bog_leakage": 6,
+  "final": {
+    "rows": 10489,
+    "by_source": {
+      "alcd": 3104,
+      "bog": 7385
+    },
+    "by_split_source": {
+      "test": {
+        "alcd": 467,
+        "bog": 0
+      },
+      "train": {
+        "alcd": 2171,
+        "bog": 7385
+      },
+      "val": {
+        "alcd": 466,
+        "bog": 0
+      }
+    },
+    "summary_tokens_median": 104.0,
+    "text_truncated_flags": {
+      "alcd": 76,
+      "bog": 109
+    },
+    "alcd_with_bog_sub_class": 916
+  }
+}

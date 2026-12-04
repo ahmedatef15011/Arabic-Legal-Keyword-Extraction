@@ -8,6 +8,7 @@ About 90% of these keyphrases never appear word-for-word in the case text, so th
 - Data, merging and cleaning: [`docs/data.md`](docs/data.md)
 - Literature review: [`docs/literature_review.md`](docs/literature_review.md)
 - Current progress: [`STATUS.md`](STATUS.md)
+- Processed dataset (private): [huggingface.co/datasets/BeastMaster62/arabic-legal-keyphrases](https://huggingface.co/datasets/BeastMaster62/arabic-legal-keyphrases), exported with `python -m src.export_hf --repo BeastMaster62/arabic-legal-keyphrases`
 
 ## Pipeline
 

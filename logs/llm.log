@@ -1,0 +1,132 @@
+label: 466 cases to do with zai.glm-5
+{'ok': 386, 'missing': 0, 'tokens_in': 505699, 'tokens_out': 23340, 'batches': 10}
+finished: {'ok': 466, 'missing': 0, 'tokens_in': 589239, 'tokens_out': 28239, 'batches': 12}
+label: 0 cases to do with zai.glm-5
+finished: {}
+label: 7385 cases to do with zai.glm-5
+{'ok': 400, 'missing': 0, 'tokens_in': 519793, 'tokens_out': 23815, 'batches': 10}
+{'ok': 800, 'missing': 0, 'tokens_in': 1052244, 'tokens_out': 46112, 'batches': 20}
+{'ok': 1200, 'missing': 0, 'tokens_in': 1533171, 'tokens_out': 70086, 'batches': 30}
+{'ok': 1600, 'missing': 0, 'tokens_in': 1999503, 'tokens_out': 94597, 'batches': 40}
+{'ok': 2000, 'missing': 0, 'tokens_in': 2396553, 'tokens_out': 118897, 'batches': 50}
+{'ok': 2400, 'missing': 0, 'tokens_in': 2826216, 'tokens_out': 141156, 'batches': 60}
+{'ok': 2800, 'missing': 0, 'tokens_in': 3257707, 'tokens_out': 166191, 'batches': 70}
+{'ok': 3200, 'missing': 0, 'tokens_in': 3702012, 'tokens_out': 189918, 'batches': 80}
+{'ok': 3600, 'missing': 0, 'tokens_in': 4148159, 'tokens_out': 213538, 'batches': 90}
+{'ok': 4000, 'missing': 0, 'tokens_in': 4562786, 'tokens_out': 239303, 'batches': 100}
+{'ok': 4399, 'missing': 1, 'tokens_in': 5008161, 'tokens_out': 264361, 'batches': 110}
+{'ok': 4799, 'missing': 1, 'tokens_in': 5401803, 'tokens_out': 288556, 'batches': 120}
+{'ok': 5199, 'missing': 1, 'tokens_in': 5850192, 'tokens_out': 315548, 'batches': 130}
+{'ok': 5599, 'missing': 1, 'tokens_in': 6248657, 'tokens_out': 340809, 'batches': 140}
+{'ok': 5999, 'missing': 1, 'tokens_in': 6744665, 'tokens_out': 366616, 'batches': 150}
+{'ok': 6399, 'missing': 1, 'tokens_in': 7202223, 'tokens_out': 391894, 'batches': 160}
+{'ok': 6799, 'missing': 1, 'tokens_in': 7687236, 'tokens_out': 416338, 'batches': 170}
+{'ok': 7199, 'missing': 1, 'tokens_in': 8143586, 'tokens_out': 442333, 'batches': 180}
+finished: {'ok': 7382, 'missing': 2, 'tokens_in': 8407789, 'tokens_out': 454185, 'batches': 185}
+label: 3 cases to do with zai.glm-5
+finished: {'ok': 3, 'missing': 0, 'tokens_in': 5649, 'tokens_out': 207, 'batches': 1}
+label: 0 cases to do with zai.glm-5
+finished: {}
+paraphrase: 9556 cases to do with zai.glm-5
+{'ok': 100, 'missing': 0, 'tokens_in': 40843, 'tokens_out': 21320, 'batches': 10}
+{'ok': 200, 'missing': 0, 'tokens_in': 77769, 'tokens_out': 42934, 'batches': 20}
+{'ok': 300, 'missing': 0, 'tokens_in': 128337, 'tokens_out': 63738, 'batches': 30}
+{'ok': 399, 'missing': 0, 'tokens_in': 158417, 'tokens_out': 89933, 'batches': 40}
+{'ok': 499, 'missing': 0, 'tokens_in': 196149, 'tokens_out': 115143, 'batches': 50}
+{'ok': 599, 'missing': 0, 'tokens_in': 236482, 'tokens_out': 143228, 'batches': 60}
+{'ok': 699, 'missing': 0, 'tokens_in': 271827, 'tokens_out': 168939, 'batches': 70}
+{'ok': 798, 'missing': 1, 'tokens_in': 314180, 'tokens_out': 191769, 'batches': 80}
+{'ok': 898, 'missing': 1, 'tokens_in': 347798, 'tokens_out': 215106, 'batches': 90}
+{'ok': 998, 'missing': 1, 'tokens_in': 385038, 'tokens_out': 236916, 'batches': 100}
+{'ok': 1098, 'missing': 1, 'tokens_in': 424775, 'tokens_out': 259659, 'batches': 110}
+{'ok': 1198, 'missing': 1, 'tokens_in': 458968, 'tokens_out': 283174, 'batches': 120}
+{'ok': 1298, 'missing': 1, 'tokens_in': 490893, 'tokens_out': 307341, 'batches': 130}
+{'ok': 1398, 'missing': 1, 'tokens_in': 522510, 'tokens_out': 328033, 'batches': 140}
+{'ok': 1498, 'missing': 1, 'tokens_in': 555492, 'tokens_out': 346796, 'batches': 150}
+{'ok': 1598, 'missing': 1, 'tokens_in': 585246, 'tokens_out': 368603, 'batches': 160}
+{'ok': 1697, 'missing': 2, 'tokens_in': 621095, 'tokens_out': 390885, 'batches': 170}
+{'ok': 1797, 'missing': 2, 'tokens_in': 647938, 'tokens_out': 410628, 'batches': 180}
+{'ok': 1897, 'missing': 2, 'tokens_in': 670057, 'tokens_out': 427516, 'batches': 190}
+{'ok': 1997, 'missing': 2, 'tokens_in': 689207, 'tokens_out': 444153, 'batches': 200}
+{'ok': 2097, 'missing': 2, 'tokens_in': 714850, 'tokens_out': 464166, 'batches': 210}
+{'ok': 2195, 'missing': 3, 'tokens_in': 746347, 'tokens_out': 487707, 'batches': 220}
+{'ok': 2295, 'missing': 3, 'tokens_in': 776594, 'tokens_out': 511384, 'batches': 230}
+{'ok': 2395, 'missing': 3, 'tokens_in': 814573, 'tokens_out': 535890, 'batches': 240}
+{'ok': 2495, 'missing': 3, 'tokens_in': 847023, 'tokens_out': 560306, 'batches': 250}
+{'ok': 2595, 'missing': 3, 'tokens_in': 881339, 'tokens_out': 588816, 'batches': 260}
+{'ok': 2695, 'missing': 3, 'tokens_in': 900815, 'tokens_out': 606573, 'batches': 270}
+{'ok': 2795, 'missing': 3, 'tokens_in': 926476, 'tokens_out': 628908, 'batches': 280}
+{'ok': 2895, 'missing': 3, 'tokens_in': 961015, 'tokens_out': 655509, 'batches': 290}
+{'ok': 2995, 'missing': 3, 'tokens_in': 987235, 'tokens_out': 677319, 'batches': 300}
+{'ok': 3095, 'missing': 3, 'tokens_in': 1015574, 'tokens_out': 699708, 'batches': 310}
+{'ok': 3195, 'missing': 3, 'tokens_in': 1045582, 'tokens_out': 722769, 'batches': 320}
+paraphrase: 6351 cases to do with zai.glm-5
+{'ok': 100, 'missing': 0, 'tokens_in': 33062, 'tokens_out': 26305, 'batches': 10}
+{'ok': 199, 'missing': 1, 'tokens_in': 63428, 'tokens_out': 48984, 'batches': 20}
+{'ok': 299, 'missing': 1, 'tokens_in': 99975, 'tokens_out': 74968, 'batches': 30}
+{'ok': 398, 'missing': 2, 'tokens_in': 135941, 'tokens_out': 103472, 'batches': 40}
+{'ok': 498, 'missing': 2, 'tokens_in': 170561, 'tokens_out': 129426, 'batches': 50}
+{'ok': 598, 'missing': 2, 'tokens_in': 206944, 'tokens_out': 154828, 'batches': 60}
+{'ok': 698, 'missing': 2, 'tokens_in': 244468, 'tokens_out': 180473, 'batches': 70}
+{'ok': 794, 'missing': 6, 'tokens_in': 277651, 'tokens_out': 205833, 'batches': 80}
+{'ok': 891, 'missing': 9, 'tokens_in': 301980, 'tokens_out': 224706, 'batches': 90}
+{'ok': 985, 'missing': 15, 'tokens_in': 334999, 'tokens_out': 248898, 'batches': 100}
+{'ok': 1083, 'missing': 17, 'tokens_in': 367141, 'tokens_out': 273343, 'batches': 110}
+{'ok': 1182, 'missing': 18, 'tokens_in': 399116, 'tokens_out': 297184, 'batches': 120}
+{'ok': 1275, 'missing': 25, 'tokens_in': 426524, 'tokens_out': 316060, 'batches': 130}
+{'ok': 1374, 'missing': 26, 'tokens_in': 458173, 'tokens_out': 340680, 'batches': 140}
+{'ok': 1466, 'missing': 34, 'tokens_in': 488063, 'tokens_out': 365556, 'batches': 150}
+{'ok': 1566, 'missing': 34, 'tokens_in': 518323, 'tokens_out': 390393, 'batches': 160}
+{'ok': 1665, 'missing': 35, 'tokens_in': 544433, 'tokens_out': 413282, 'batches': 170}
+{'ok': 1765, 'missing': 35, 'tokens_in': 576164, 'tokens_out': 437403, 'batches': 180}
+{'ok': 1864, 'missing': 36, 'tokens_in': 598832, 'tokens_out': 455230, 'batches': 190}
+{'ok': 1964, 'missing': 36, 'tokens_in': 631926, 'tokens_out': 479287, 'batches': 200}
+{'ok': 2064, 'missing': 36, 'tokens_in': 665285, 'tokens_out': 503206, 'batches': 210}
+{'ok': 2163, 'missing': 36, 'tokens_in': 696061, 'tokens_out': 529000, 'batches': 220}
+{'ok': 2262, 'missing': 37, 'tokens_in': 721885, 'tokens_out': 551819, 'batches': 230}
+{'ok': 2362, 'missing': 37, 'tokens_in': 747629, 'tokens_out': 574296, 'batches': 240}
+{'ok': 2462, 'missing': 37, 'tokens_in': 774278, 'tokens_out': 596790, 'batches': 250}
+{'ok': 2562, 'missing': 37, 'tokens_in': 804597, 'tokens_out': 619342, 'batches': 260}
+{'ok': 2662, 'missing': 37, 'tokens_in': 827556, 'tokens_out': 638846, 'batches': 270}
+{'ok': 2761, 'missing': 37, 'tokens_in': 857001, 'tokens_out': 659703, 'batches': 280}
+{'ok': 2861, 'missing': 37, 'tokens_in': 885326, 'tokens_out': 681149, 'batches': 290}
+{'ok': 2961, 'missing': 37, 'tokens_in': 911986, 'tokens_out': 704649, 'batches': 300}
+{'ok': 3061, 'missing': 37, 'tokens_in': 934160, 'tokens_out': 724477, 'batches': 310}
+{'ok': 3160, 'missing': 38, 'tokens_in': 958203, 'tokens_out': 744265, 'batches': 320}
+{'ok': 3259, 'missing': 39, 'tokens_in': 983888, 'tokens_out': 765539, 'batches': 330}
+{'ok': 3355, 'missing': 42, 'tokens_in': 1010493, 'tokens_out': 786249, 'batches': 340}
+{'ok': 3455, 'missing': 42, 'tokens_in': 1039240, 'tokens_out': 808221, 'batches': 350}
+{'ok': 3555, 'missing': 42, 'tokens_in': 1069109, 'tokens_out': 831224, 'batches': 360}
+{'ok': 3655, 'missing': 42, 'tokens_in': 1099718, 'tokens_out': 855266, 'batches': 370}
+{'ok': 3755, 'missing': 42, 'tokens_in': 1125267, 'tokens_out': 876987, 'batches': 380}
+{'ok': 3854, 'missing': 43, 'tokens_in': 1152344, 'tokens_out': 899888, 'batches': 390}
+{'ok': 3953, 'missing': 43, 'tokens_in': 1182963, 'tokens_out': 923739, 'batches': 400}
+{'ok': 4053, 'missing': 43, 'tokens_in': 1209521, 'tokens_out': 945744, 'batches': 410}
+{'ok': 4153, 'missing': 43, 'tokens_in': 1243077, 'tokens_out': 971815, 'batches': 420}
+{'ok': 4253, 'missing': 43, 'tokens_in': 1273054, 'tokens_out': 997525, 'batches': 430}
+{'ok': 4351, 'missing': 45, 'tokens_in': 1302163, 'tokens_out': 1020169, 'batches': 440}
+{'ok': 4451, 'missing': 45, 'tokens_in': 1331310, 'tokens_out': 1041762, 'batches': 450}
+{'ok': 4551, 'missing': 45, 'tokens_in': 1358848, 'tokens_out': 1065660, 'batches': 460}
+{'ok': 4650, 'missing': 45, 'tokens_in': 1390902, 'tokens_out': 1090966, 'batches': 470}
+{'ok': 4746, 'missing': 49, 'tokens_in': 1421227, 'tokens_out': 1111740, 'batches': 480}
+paraphrase: 1521 cases to do with zai.glm-5
+{'ok': 100, 'missing': 0, 'tokens_in': 34912, 'tokens_out': 24276, 'batches': 10}
+paraphrase: 1311 cases to do with zai.glm-5
+{'ok': 100, 'missing': 0, 'tokens_in': 31165, 'tokens_out': 23725, 'batches': 10}
+{'ok': 200, 'missing': 0, 'tokens_in': 61563, 'tokens_out': 46310, 'batches': 20}
+{'ok': 298, 'missing': 1, 'tokens_in': 89646, 'tokens_out': 68691, 'batches': 30}
+{'ok': 398, 'missing': 1, 'tokens_in': 122515, 'tokens_out': 95351, 'batches': 40}
+{'ok': 498, 'missing': 1, 'tokens_in': 155224, 'tokens_out': 123951, 'batches': 50}
+{'ok': 598, 'missing': 1, 'tokens_in': 188843, 'tokens_out': 145946, 'batches': 60}
+{'ok': 698, 'missing': 1, 'tokens_in': 217946, 'tokens_out': 169319, 'batches': 70}
+{'ok': 798, 'missing': 1, 'tokens_in': 249109, 'tokens_out': 193504, 'batches': 80}
+{'ok': 898, 'missing': 1, 'tokens_in': 278383, 'tokens_out': 217394, 'batches': 90}
+{'ok': 997, 'missing': 1, 'tokens_in': 308826, 'tokens_out': 240888, 'batches': 100}
+{'ok': 1096, 'missing': 1, 'tokens_in': 335131, 'tokens_out': 262550, 'batches': 110}
+{'ok': 1196, 'missing': 1, 'tokens_in': 362968, 'tokens_out': 283843, 'batches': 120}
+{'ok': 1287, 'missing': 1, 'tokens_in': 392914, 'tokens_out': 305933, 'batches': 130}
+finished: {'ok': 1307, 'missing': 1, 'tokens_in': 400539, 'tokens_out': 312554, 'batches': 132}
+paraphrase: 4 cases to do with zai.glm-5
+finished: {'ok': 4, 'missing': 0, 'tokens_in': 1065, 'tokens_out': 1022, 'batches': 1}
+paraphrase: 0 cases to do with zai.glm-5
+finished: {}

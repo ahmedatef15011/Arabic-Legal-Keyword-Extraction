@@ -13,3 +13,13 @@ htmlcov/
 .DS_Store
 
 
+
+# Secrets and model checkpoints
+.env
+models/
+
+# Rebuilt by `python -m src.build_dataset`
+data/processed/cases.parquet
+
+# Job markers
+*.done

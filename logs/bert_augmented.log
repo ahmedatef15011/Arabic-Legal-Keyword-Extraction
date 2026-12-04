@@ -1,0 +1,97 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 17935.55it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: aubmindlab/bert-base-arabertv02
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 2017.95it/s]
+{'epoch': 1, 'loss': 0.14951, 'val_F1@5': 28.22, 'val_partial_F1@5': 33.63, 'sec': 204}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.58it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.57it/s]
+{'epoch': 2, 'loss': 0.06195, 'val_F1@5': 29.98, 'val_partial_F1@5': 35.87, 'sec': 212}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.82it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.81it/s]
+{'epoch': 3, 'loss': 0.03556, 'val_F1@5': 31.58, 'val_partial_F1@5': 37.38, 'sec': 210}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.17it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.17it/s]
+{'epoch': 4, 'loss': 0.02204, 'val_F1@5': 32.96, 'val_partial_F1@5': 38.94, 'sec': 201}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.06it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.05it/s]
+{'epoch': 5, 'loss': 0.01505, 'val_F1@5': 34.72, 'val_partial_F1@5': 40.43, 'sec': 201}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.21it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.20it/s]
+{'epoch': 6, 'loss': 0.01102, 'val_F1@5': 35.61, 'val_partial_F1@5': 41.47, 'sec': 209}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.78it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.77it/s]
+{'epoch': 7, 'loss': 0.00827, 'val_F1@5': 35.3, 'val_partial_F1@5': 41.77, 'sec': 212}
+{'epoch': 8, 'loss': 0.00647, 'val_F1@5': 35.93, 'val_partial_F1@5': 41.59, 'sec': 219}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.81it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.81it/s]
+{'epoch': 9, 'loss': 0.00491, 'val_F1@5': 35.7, 'val_partial_F1@5': 41.64, 'sec': 214}
+{'epoch': 10, 'loss': 0.00387, 'val_F1@5': 36.94, 'val_partial_F1@5': 42.8, 'sec': 205}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.86it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.86it/s]
+{'epoch': 11, 'loss': 0.00305, 'val_F1@5': 36.69, 'val_partial_F1@5': 42.81, 'sec': 212}
+{'epoch': 12, 'loss': 0.00225, 'val_F1@5': 36.89, 'val_partial_F1@5': 43.12, 'sec': 216}
+{'epoch': 13, 'loss': 0.00176, 'val_F1@5': 36.75, 'val_partial_F1@5': 42.82, 'sec': 211}
+{'epoch': 14, 'loss': 0.00143, 'val_F1@5': 37.09, 'val_partial_F1@5': 43.43, 'sec': 214}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.48it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.48it/s]
+{'epoch': 15, 'loss': 0.00106, 'val_F1@5': 36.72, 'val_partial_F1@5': 43.01, 'sec': 211}
+{'epoch': 16, 'loss': 0.00083, 'val_F1@5': 36.78, 'val_partial_F1@5': 43.01, 'sec': 203}
+{'epoch': 17, 'loss': 0.00065, 'val_F1@5': 36.27, 'val_partial_F1@5': 42.9, 'sec': 204}
+{'epoch': 18, 'loss': 0.00052, 'val_F1@5': 37.03, 'val_partial_F1@5': 43.32, 'sec': 207}
+{'epoch': 19, 'loss': 0.0004, 'val_F1@5': 37.33, 'val_partial_F1@5': 43.51, 'sec': 213}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.51it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.51it/s]
+{'epoch': 20, 'loss': 0.00031, 'val_F1@5': 36.94, 'val_partial_F1@5': 43.48, 'sec': 222}
+{'epoch': 21, 'loss': 0.00024, 'val_F1@5': 36.95, 'val_partial_F1@5': 43.51, 'sec': 227}
+{'epoch': 22, 'loss': 0.00021, 'val_F1@5': 36.92, 'val_partial_F1@5': 43.28, 'sec': 223}
+{'epoch': 23, 'loss': 0.00016, 'val_F1@5': 37.11, 'val_partial_F1@5': 43.57, 'sec': 224}
+{'epoch': 24, 'loss': 0.00014, 'val_F1@5': 37.06, 'val_partial_F1@5': 43.29, 'sec': 254}
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:  35%|███▍      | 70/201 [00:00<00:00, 692.60it/s]Loading weights:  70%|██████▉   | 140/201 [00:00<00:00, 686.31it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 704.32it/s]
+{
+  "model": "aubmindlab/bert-base-arabertv02",
+  "variant": "augmented",
+  "train_rows": 19112,
+  "labels": 1728,
+  "val": {
+    "exact": {
+      "P@3": 50.79,
+      "R@3": 34.29,
+      "F1@3": 38.65,
+      "P@5": 37.94,
+      "R@5": 41.55,
+      "F1@5": 37.33
+    },
+    "partial": {
+      "P@3": 58.0,
+      "R@3": 39.79,
+      "F1@3": 44.42,
+      "P@5": 44.18,
+      "R@5": 48.79,
+      "F1@5": 43.51
+    },
+    "gold_in_vocab_pct": 57.62
+  },
+  "test": {
+    "exact": {
+      "P@3": 49.46,
+      "R@3": 33.29,
+      "F1@3": 37.83,
+      "P@5": 36.62,
+      "R@5": 40.03,
+      "F1@5": 36.21
+    },
+    "partial": {
+      "P@3": 57.07,
+      "R@3": 38.42,
+      "F1@3": 43.6,
+      "P@5": 43.5,
+      "R@5": 47.25,
+      "F1@5": 42.86
+    },
+    "gold_in_vocab_pct": 58.52
+  }
+}

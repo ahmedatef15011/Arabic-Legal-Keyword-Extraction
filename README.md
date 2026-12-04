@@ -1,63 +1,87 @@
-# Arabic Legal Keyword Extraction
+# Arabic Legal Keyphrase Assignment
 
-Phase 1 preparation for **Tuesday, 1 December 2026, during the break at Dr Walaa's office**. The evaluation is mandatory, lasts five minutes, and contributes 25% of the project grade.
+Given the summary of a Saudi court case, predict the keyphrases a legal editor would assign to it (`الموضوعات`), ordered from general to specific.
 
-## Start here
+About 90% of these keyphrases never appear word-for-word in the case text, so the task is **keyphrase assignment**: a multi-label choice from a learned keyphrase vocabulary. Extracting words from the text cannot reach most of them.
 
-Open `notebooks/01_phase1_exploration.ipynb` in VS Code with the Python and Jupyter extensions. Select the project `.venv/bin/python` as the notebook kernel and choose **Run All**. The notebook includes dataset exploration, quality flags, preprocessing examples, charts, literature review, pipeline design, and validation results. It calls the existing `src/` modules and regenerates local outputs without copying the implementation. Saved cell outputs allow review before rerunning.
+- **Project plan (overview, roadmap, risks): [`docs/project_plan.md`](docs/project_plan.md)**
+- Data, merging and cleaning: [`docs/data.md`](docs/data.md)
+- Literature review: [`docs/literature_review.md`](docs/literature_review.md)
+- Current progress: [`STATUS.md`](STATUS.md)
 
-Open `reports/presentation/Arabic_Legal_Keyword_Extraction.pptx` in PowerPoint for the Phase 1 presentation. The presentation and local analysis outputs are excluded from Git.
+## Pipeline
 
-`reports/` holds the notebook’s generated charts (`figures/`), dataset and validation results (`statistics.json`), and sample predictions (`examples.json`). Running `python -m src.phase1` with the project environment recreates those outputs. The PowerPoint is a separate deliverable and the analysis command does not recreate it.
+| Step | Command | Output |
+|---|---|---|
+| 1. Merge and clean ALCD + Board of Grievances (10,489 cases) | `python -m src.build_dataset` | `data/processed/cases.parquet`, `reports/data_stats.json` |
+| 2. LLM silver labels (validation check, then BoG) | `python -m src.llm label --split val --model zai.glm-5`<br>`python -m src.llm label --source bog --model zai.glm-5` | `data/llm/label.jsonl` |
+| 3. LLM paraphrases of training cases | `python -m src.llm paraphrase --model zai.glm-5` | `data/llm/paraphrase.jsonl` |
+| 4. Main model: AraBERT multi-label (pretrained Arabic transformer, fine-tuned) | `python -m src.train_bert --variant {gold,silver,augmented}` | `models/`, `reports/results/bert-base-arabertv02_<variant>.json` |
 
-## Reproduce locally
+AraBERT (`aubmindlab/bert-base-arabertv02`) reads the case summary (first 256 sub-words) and outputs one probability per keyphrase in the vocabulary (keyphrases used at least 5 times in training). The top 5 are the prediction. Loss: binary cross-entropy weighted towards rare keyphrases; early stopping on validation F1@5.
 
-The lock file records the tested macOS environment with Python 3.10. For another platform or Python version, install from `requirements.txt` to resolve compatible versions.
+`src/train_bilstm.py` (a BiLSTM trained from scratch, same labels and metrics) is ready but was not run; it is future work.
+
+Training variants:
+- **gold**: ALCD human labels only.
+- **silver**: gold plus BoG cases labelled by the LLM.
+- **augmented**: silver plus one LLM paraphrase per training case.
+
+Validation and test are always ALCD human labels.
+
+## Evaluation (`src/metrics.py`)
+
+The scores are Precision, Recall and F1 at 3 and 5 predicted keyphrases, averaged over cases:
+- **Exact**: a predicted keyphrase counts only if it matches a gold keyphrase after normalization.
+- **Partial**: a predicted keyphrase gets credit for the words it shares with a gold keyphrase.
+
+Every gold keyphrase counts, including ones the model can never predict because they are outside its vocabulary. `gold_in_vocab_pct` reports how many of the gold keyphrases are inside the vocabulary.
+
+## Results (test set, 467 ALCD cases with human keyphrases)
+
+| AraBERT trained on | Training rows | Keyphrase vocabulary | Test keyphrases inside vocabulary | F1@5 exact | F1@5 partial | F1@3 exact | P@3 exact |
+|---|---|---|---|---|---|---|---|
+| gold | 2,171 | 280 | 48.2% | 36.5 | 40.7 | 39.2 | 51.8 |
+| **silver** | 9,556 | 926 | 54.4% | **38.1** | **43.4** | **40.4** | **52.7** |
+| augmented | 19,112 | 1,728 | 58.5% | 36.2 | 42.9 | 37.8 | 49.5 |
+| *GLM-5 labeller (validation set, reference)* | few-shot prompt | – | – | 35.4 | 44.9 | 38.2 | 50.1 |
+
+**Final model: AraBERT trained on silver.**
+
+## Findings
+
+1. **The keyphrases are assigned, not extracted.** About 90% of ALCD keyphrases do not appear in the case text, so we treated the task as choosing keyphrases from a vocabulary (multi-label classification), as done for legal descriptors in EURLEX57K (Chalkidis et al., 2019).
+2. **Gold alone is too small.** With 2,171 training cases only 280 keyphrases occur 5 or more times, and these cover only 48% of the keyphrases in the test set. Whatever the model, more than half of the answers are out of reach.
+3. **LLM labels help (silver).** We added 7,385 cases from the same court (BoG) and had GLM-5 label them, after checking its labels against the human ones on the validation set (F1@5 35.4). Training on these noisy labels improved every score: +1.6 F1@5 exact, +2.7 partial. The vocabulary grew to 926 keyphrases (54% of test keyphrases). AraBERT ends up better than the LLM that labelled its data (38.1 vs 35.4).
+4. **LLM paraphrases do not help (augmented).** One paraphrase per case doubled the data but lowered the scores (−1.9 F1@5 exact vs silver). A likely reason: each copy counts its keyphrases twice, so rare keyphrases cross the 5-use threshold and the vocabulary grows to 1,728 labels; the 802 added ones each have only 3–4 real examples. More data of the same text adds noise labels, not new information.
+5. **Partial match is always higher than exact** (43.4 vs 38.1 for silver): many wrong predictions share words with the correct keyphrase (e.g. a more general or more specific form of the same topic).
+
+Notes: the silver run stopped at its 25-epoch limit with the best validation score at epoch 24, so it may improve slightly with more epochs. All runs use seed 42 (one run each).
+
+## Future work
+- Generate keyphrases with AraT5 (Nagoudi et al., 2022) to reach keyphrases outside the vocabulary (the remaining ~46%).
+- Compare with a non-pretrained model (BiLSTM, `src/train_bilstm.py`) to measure the effect of Arabic pretraining.
+- Try a legal-domain model (AraLegal-BERT).
+
+## Setup
+
+Python 3.14 on Linux with an NVIDIA GPU (RTX 4060 8 GB tested). The exact versions used are in `requirements-lock.txt`.
 
 ```sh
-python3 -m venv .venv
-.venv/bin/pip install -r requirements-lock.txt
+python -m venv .venv
+.venv/bin/pip install -r requirements.txt
 ```
 
-The downloaded workbook belongs at `data/raw/preprocessed_categorised_data.xlsx`. Download it from [ALCD on Kaggle](https://www.kaggle.com/datasets/sohaasiri/arabic-lega-case-dataset), or use:
+Raw data is in `data/raw/`:
+- `alcd.xlsx`: ALCD, from [Kaggle](https://www.kaggle.com/datasets/sohaasiri/arabic-lega-case-dataset).
+- `bog.xlsx`: the Board of Grievances corpus, from github.com/0marTarek/Arabic-legal-Summarization-and-classification.
+
+The LLM steps read `BEDROCK_BASE_URL` and `BEDROCK_API_KEY` (or `GEMINI_API_KEY`) from `.env`, which is not tracked by git.
+
+With 8 GB of VRAM shared with other apps, train AraBERT in low-memory mode:
 
 ```sh
-curl -L --fail -o /tmp/alcd.zip 'https://www.kaggle.com/api/v1/datasets/download/sohaasiri/arabic-lega-case-dataset'
-unzip /tmp/alcd.zip -d data/raw
+PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python -m src.train_bert --variant gold --low-mem --batch-size 8 --accum 2
 ```
 
-With the workbook in place, run the analysis and checks from the project root.
-
-```sh
-.venv/bin/python -m src.phase1
-.venv/bin/python -m unittest discover -s tests -v
-```
-
-`src/phase1.py` prepares and splits the cases. `src/preprocess.py` defines the Arabic text rules, `src/evaluation.py` scores Lab 6 TF-IDF and plain frequency ranking on the validation set, and `src/plots.py` generates the figures.
-
-The repository tracks the workbook and `splits.csv`. `reports/statistics.json` records the source SHA-256, package versions, and both methods' validation metrics (`dev_macro_exact_match` with `"tfidf"` and `"frequency"`, plus `summary_headings_removed`, `dev_gold_total`, `dev_gold_rankable`, and `dev_gold_found_in_top_10`). `reports/examples.json` records sample predictions (`predicted` for TF-IDF and `predicted_frequency` for frequency). `data/processed/splits.csv` records source Excel row numbers and fixed train/dev/test membership. The stored label `dev` and statistics keys beginning with `dev_` refer to the validation set. The test set is reserved and remains unscored; only validation results are reported.
-
-## Scope and methodology
-
-Input: a case summary. Output: the top 5 or 10 one- or two-word Arabic candidate phrases seen in training, ranked primarily by course (Lab 6) TF-IDF alongside a plain summary-frequency comparison (`count` in the summary), with alphabetical tie-breaking. `src/evaluation.py` computes TF-IDF directly (`TF = count / L_d`, where `L_d` is the number of candidates in the summary, and `IDF = log10(N / df)`, where `N` is the number of training summaries and `df` is the number of training summaries containing the candidate) with no smoothing and no L2 normalization; dividing by `L_d` does not change ranking inside a single summary. `scikit-learn` is used only for the random split. The source `الموضوعات` field supplies reference subject phrases, not token-level annotations. It is never used to build the training vocabulary or document frequencies. Category columns are used only for exploration.
-
-The downloaded file is already named **preprocessed_categorised_data.xlsx**. We explore the distributed version, not original court PDFs; do not describe this work as original legal data collection. Preserve the source unchanged. The dataset paper describes Saudi Board of Grievances cases, so generalization to other jurisdictions remains untested.
-
-`src/preprocess.py` strips a leftover leading `"الملخص"` heading from 1,984 raw summaries before normalization and deduplication, removes diacritics and tatweel, normalizes alef variants and alif maqsura, and selects Arabic tokens (median summary length is 104 Arabic tokens; median full text is 1,248). It preserves ta marbuta and the negator `لا`. The stopword list removes `ما`, which can also express negation. A small, explicit stopword list is a starting assumption. No stemming is applied. Punctuation, numbers, and stopwords cannot create artificial adjacent phrases. Numbers are omitted from candidates, which may lose useful article references.
-
-Blank summaries/references are excluded. After heading removal, there are 22 repeated normalized summaries, leaving 3,148 usable unique cases. The deterministic 70/15/15 random split (seed 42, via `scikit-learn`) is drawn before heading removal, and the 4 newly exposed duplicates are then dropped, leaving 2,204 train, 472 validation, and 472 test cases so every remaining case keeps its original set and inspected validation cases never move into test. Both TF-IDF and frequency rank only 1–2 word candidates seen in training summaries, and `df` and `N` are computed on training summaries only. An exploratory validation run with three-word phrases raised candidate coverage from 7.8% to 8.9% but slightly reduced TF-IDF F1@10 (0.94% to 0.89%), so we keep 1–2 words. Validation scores use normalized exact phrase matches, deduplicated reference sets, and macro precision/recall/F1. Precision divides by the number actually returned (at most K). Empty predictions score zero. There is no stemming, synonym matching, or clitic segmentation in evaluation.
-
-## Phase 2 experiments proposed
-
-Initial audit flags **79 full texts at Excel's 32,767-character cell limit**, suggesting possible truncation, and **nine subject fields containing `الملخص`**, suggesting possible field contamination. These are flags, not verified corruption labels. The current baseline retains these records; its scores are provisional until a manual reference audit. Across the 472 validation cases (2,990 reference phrases), 9.9% occur verbatim in normalized summaries, 7.8% enter the 1–2 word candidate pool, and 225 can be ranked after filtering to candidates seen in training. On validation macro exact match (P / R / F1), Lab 6 TF-IDF scores 0.89% / 0.84% / 0.83% at top 5 and 0.74% / 1.43% / 0.95% at top 10 (finding 35 references), while plain frequency scores 1.27% / 1.49% / 1.32% at top 5 and 1.19% / 2.90% / 1.62% at top 10 (finding 56 references). Plain frequency scores higher than TF-IDF here, likely (untested) because IDF favors rarer phrases while reference subjects are broad. Both methods remain very low—most references are absent from summaries or longer than two words, and ranking is weak—so TF-IDF is kept as the main course method without claiming it performs better or that the system works well.
-
-Audit the reference fields; report a unigram vs. unigram+bigram comparison; test conservative stopword changes on validation data; inspect clitic/morphology mismatches and near duplicates; select settings on validation data; and run one final evaluation on the reserved test set. Full-text input, TextRank, and YAKE remain possible extensions, not implemented results.
-
-## Literature and source provenance
-
-- Zarbah, Wali & Alahmadi. *Legal case documents: A comprehensive dataset for Arabic natural language processing research and applications*. Data in Brief, DOI [10.1016/j.dib.2025.112429](https://doi.org/10.1016/j.dib.2025.112429). Dataset motivation, annotation fields, and domain context. Published dataset counts are distinguished from locally measured statistics. [Full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC12860909/).
-- Mihalcea & Tarau (2004). [TextRank: Bringing Order into Text](https://aclanthology.org/W04-3252/), EMNLP, 404–411. Graph-based ranking supplies a possible corpus-independent comparator. Arabic-specific preprocessing and suitability would need validation.
-- Campos et al. (2020). [YAKE! Keyword extraction from single documents using multiple local features](https://doi.org/10.1016/j.ins.2019.09.013), Information Sciences 509, 257–289. Local statistical features provide another unsupervised comparator; multilingual claims do not establish performance on ALCD.
-- [scikit-learn `train_test_split` documentation](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html) covers the 70/15/15 random split.
-
-Source access date: 27 November 2026. Dataset download: public Kaggle API endpoint linked above. Check the current Kaggle license/terms before redistributing the workbook; no redistribution license is asserted here.
+The first Phase 1 attempt, which was rejected, is kept on the branch `phase1-v1`.

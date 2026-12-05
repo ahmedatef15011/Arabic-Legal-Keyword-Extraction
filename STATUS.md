@@ -24,10 +24,12 @@ Phase 1 redo after Dr Walaa rejected the first version ("no model", unclear plan
 | Literature review, `docs/data.md`, README | Written |
 
 ## Findings
+Bootstrap CI silver − gold +1.6 [+0.5, +2.7]; 3% of test cases have corrupted keyphrases (ranking unchanged without them). Examples: `reports/results/predictions_*.json`.
 See README "Findings": silver best (+1.6 F1@5 exact over gold); paraphrases hurt (−1.9) because duplicated keyphrase counts inflate the vocabulary to 1,728 labels.
 
 ## Left
-1. Presentation (PowerPoint, from `docs/project_plan.md`, README findings and the literature review).
+1. Review the deck `presentation/phase1.pptx` (8 slides, ~5 min; built by `presentation/build_deck.js`).
+2. Phase 2: remove corrupted ALCD keyphrases and retrain; more seeds; AraT5.
 
 ## Notes
 - LLM: Bedrock Mantle (`zai.glm-5`, billed to AWS). Key in `.env` (gitignored). Gemini's free tier is only 20 requests/day/model, so it isn't used.

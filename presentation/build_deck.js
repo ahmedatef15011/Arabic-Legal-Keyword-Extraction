@@ -195,9 +195,16 @@ const kp = (list, size) => list.flatMap(([t, hit], i) => [
   });
   caption(s, "Real scores for test case alcd_2920. Highlighted: the editor chose it too.", { x: 5.95, y: bottom - 0.25, w: 3.45, h: 0.25 });
   rule(s, L, 4.25, W);
-  serif(s, "Multi-label classification, the design Chalkidis et al. (2019) used for EU legislation. The epoch is chosen on validation; the test set is scored once.",
-    { x: L, y: 4.4, w: W, h: 0.6, fontSize: 14, italic: true, color: SUB });
-  s.addNotes("The summary goes into AraBERT. On top sits one output per keyphrase in the vocabulary, 926 of them, each a probability. We return the top five. The scores are the model's real output for that test case: its top three are exactly the editor's three.");
+  // where the 926 classes come from, and the ceiling they set
+  const funnel = [["13,160", "different keyphrases in the training data"], ["926", "used at least 5 times: enough examples to learn, so these are the classes"],
+    ["54%", "of the test answers are among the 926. The rest no classifier can output"]];
+  funnel.forEach(([n, t], i) => {
+    const x = L + i * 2.95;
+    if (i) text(s, "→", { x: x - 0.42, y: 4.4, w: 0.3, h: 0.5, fontSize: 18, color: C.accent5, valign: "middle", align: "center" });
+    serif(s, n, { x, y: 4.4, w: 1.2, h: 0.5, fontSize: 26, color: i === 2 ? C.accent1 : INK, valign: "middle" });
+    text(s, t, { x: x + (n.length > 3 ? 1.15 : 0.8), y: 4.4, w: (n.length > 3 ? 1.35 : 1.7), h: 0.6, fontSize: 10, color: SUB, valign: "middle" });
+  });
+  s.addNotes("The summary goes into AraBERT. On top sits one output per keyphrase in the vocabulary, 926 of them, each a probability. We return the top five. The scores are the model's real output for that test case: its top three are exactly the editor's three. Along the bottom: the training data has 13,160 different keyphrases, but only 926 are used at least five times, enough to learn from, so those are the classes. Only 54% of the test answers are among them; the rest no classifier can produce, which is the ceiling Phase 2 attacks with generation. The design follows Chalkidis et al. (2019) for EU legislation.");
 }
 
 // ---------- 5. results ----------
@@ -309,7 +316,7 @@ const kp = (list, size) => list.flatMap(([t, hit], i) => [
   rule(s, L, 1.85, W, { color: C.accent3 });
   const phases = [
     ["Phase 1  ·  done", "Data and a first model", "10,489 cleaned cases\nLLM labels, checked against editors\nAraBERT on silver: F1@5 38.1", true],
-    ["Phase 2  ·  next", "Better models", "AraT5 writes keyphrases, reaching the 46% outside the list\nError analysis\nGoal: beat 38.1 / 43.4", false],
+    ["Phase 2  ·  next", "Better models", "AraT5 writes keyphrases, reaching the 46% outside the list\nMore choices: merge synonyms, try a cut-off of 3\nRe-test paraphrases, keeping the list at 926\nError analysis\nGoal: beat 38.1 / 43.4", false],
     ["Phase 3  ·  last", "Demo and report", "Tag a case; search cases by keyphrase\nFinal evaluation and report", false],
   ];
   s.addShape(pres.shapes.RECTANGLE, { x: L - 0.25, y: 2.0, w: 2.95, h: 2.35, fill: { color: PANEL }, line: { color: PANEL }, objectName: "done panel" });
@@ -319,14 +326,14 @@ const kp = (list, size) => list.flatMap(([t, hit], i) => [
       line: { color: done ? C.accent1 : C.accent5, width: 1.25 } });
     serif(s, label, { x, y: 2.15, w: 2.7, h: 0.25, fontSize: 11, italic: true, color: done ? C.accent1 : C.accent5 });
     serif(s, head, { x, y: 2.45, w: 2.7, h: 0.45, fontSize: 19, color: INK });
-    text(s, items, { x, y: 3.0, w: 2.6, h: 1.2, fontSize: 12, color: SUB, paraSpaceAfter: 4 });
+    text(s, items, { x, y: 3.0, w: 2.6, h: 1.7, fontSize: 12, color: SUB, paraSpaceAfter: 4 });
   });
   text(s, [
     { text: "Known limits, fixed in Phase 2. ", options: { fontFace: SERIF, italic: true, color: INK } },
     { text: "14 test cases (3%) have text fragments as keyphrases (without them the ranking is the same); one training seed; silver stopped at the 25-epoch cap.",
       options: { color: C.accent5 } },
-  ], { x: L, y: 4.55, w: W, h: 0.6, fontSize: 11 });
-  s.addNotes("Phase 1 is done: data, labels, a trained model and an evaluation. Phase 2 adds AraT5, which writes keyphrases instead of choosing them, to reach the 46% outside the list, plus error analysis. Phase 3 is the demo and the final report. We also list what we know is imperfect.");
+  ], { x: L, y: 4.9, w: W, h: 0.55, fontSize: 11 });
+  s.addNotes("Phase 1 is done: data, labels, a trained model and an evaluation. Phase 2 adds AraT5, which writes keyphrases instead of choosing them, to reach the 46% outside the list, plus more choices for the classifier: merging keyphrases that mean the same thing, testing a cut-off of 3 instead of 5, and labelling more cases with the LLM. We also re-test paraphrasing with the label list fixed at silver's 926, so the copies cannot inflate it; that tells us whether paraphrases help once the counting effect is removed. Plus error analysis. Phase 3 is the demo and the final report. We also list what we know is imperfect.");
 }
 
 (async () => {

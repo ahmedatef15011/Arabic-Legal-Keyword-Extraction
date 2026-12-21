@@ -5,7 +5,7 @@ const f1=x=>Number(x).toFixed(1).replace('-','−'),sgn=x=>(x>0?'+':'')+f1(x);
 $$('[data-v]').forEach(e=>{const v=get(e.dataset.v);if(v==null)throw Error('missing '+e.dataset.v);e.textContent=e.dataset.f==='two'?v.toFixed(2):e.dataset.f==='s'?sgn(v):e.dataset.f==='n'?v.toLocaleString('en'):f1(v)});
 // horizontal bars: data-bars='[["label","path","class"],...]' data-max
 $$('[data-bars]').forEach(e=>{const max=+e.dataset.max,w=+(e.dataset.w||900);e.classList.add('bars');
-  e.innerHTML=JSON.parse(e.dataset.bars).map(([l,p,c],i)=>`<div>${l}</div><div class="barw"><div class="bar ${c}" style="width:${get(p)/max*w}px;transition-delay:${i*.12}s"></div><span>${f1(get(p))}</span></div>`).join('')});
+  e.innerHTML=JSON.parse(e.dataset.bars).map(([l,p,c],i)=>`<div>${l}</div><div class="barw"><div class="bar ${c}" style="width:${get(p)/max*w}px;transition-delay:${i*.12}s"></div><span>${get(p).toFixed(2)}</span></div>`).join('')});
 const slides=$$('.slide');let cur=0,step=0,pw=null,t0=null;
 slides.forEach((s,i)=>{if(i)s.insertAdjacentHTML('beforeend',`<div class="foot"><span>${s.dataset.src||''}</span><span>${i+1}</span></div>`)});
 const steps=s=>Math.max(0,...$$('[data-step]',s).map(e=>+e.dataset.step));

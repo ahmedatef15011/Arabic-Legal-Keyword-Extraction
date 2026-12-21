@@ -1,8 +1,8 @@
-:root{--bg:#17241F;--panel:#1F3029;--line:#3A4C44;--ink:#F4EEDF;--sub:#C3BEAE;--bert:#5a9be0;--t5:#cc6a8e;--mix:#c4942c;--gold:#E3BC6A;--ease:cubic-bezier(.16,1,.3,1)}
+:root{--bg:#17241F;--panel:#1F3029;--line:#3A4C44;--ink:#F4EEDF;--sub:#C3BEAE;--bert:#5a9be0;--t5:#cc6a8e;--mix:#c4942c;--accent:#E3BC6A;--ease:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%;background:#0F1915;overflow:hidden}
 body{font-family:Figtree,sans-serif;color:var(--ink)}
-::selection{background:var(--gold);color:var(--bg)}
+::selection{background:var(--accent);color:var(--bg)}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;background:var(--bg);overflow:hidden}
 .slide{position:absolute;inset:0;padding:84px 110px 90px;display:flex;flex-direction:column;visibility:hidden;opacity:0;transition:opacity .35s,visibility 0s .35s}
 .slide.on{visibility:visible;opacity:1;transition:opacity .45s}
@@ -17,7 +17,7 @@ p,li{font-size:33px;line-height:1.42;color:var(--ink)}
 .key{display:flex;gap:48px;font-size:27px;color:var(--ink)}
 .c-bert{background:var(--bert)}.c-t5{background:var(--t5)}.c-mix{background:var(--mix)}.c-off{background:#64786E}
 .chip{display:inline-block;font-family:Amiri,serif;direction:rtl;font-size:36px;line-height:1.5;padding:3px 24px 7px;border-radius:12px;background:#2A3D35;margin:7px 0 7px 14px;white-space:nowrap}
-.chip.hit{background:var(--gold);color:var(--bg);font-weight:700}
+.chip.hit{background:var(--accent);color:var(--bg);font-weight:700}
 .chips{direction:rtl;text-align:right}
 /* steps: hidden until reached; print shows all */
 [data-step]{opacity:0;transform:translateY(18px);transition:opacity .5s,transform .7s var(--ease)}
@@ -28,14 +28,14 @@ p,li{font-size:33px;line-height:1.42;color:var(--ink)}
 .on .bar{transform:none}.barw{display:flex;align-items:center;gap:16px}.barw span{font-size:30px;font-weight:600}
 table{border-collapse:collapse;width:100%;font-size:31px}th{font-weight:500;color:var(--sub);text-align:right;padding:12px 18px;font-size:26px}
 td{padding:19px 18px;border-top:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left;padding-left:0}
-tr.best td{font-weight:700;color:var(--gold)}
+tr.best td{font-weight:700;color:var(--accent)}
 svg text{font-family:Figtree;fill:var(--sub);font-size:24px}
-#bar{position:absolute;left:0;bottom:0;height:5px;background:var(--gold);transition:width .5s var(--ease)}
+#bar{position:absolute;left:0;bottom:0;height:5px;background:var(--accent);transition:width .5s var(--ease)}
 /* slide-specific */
 #cover{justify-content:center}#cover h1{font-size:112px;line-height:1.06;max-width:1250px}#cover p{margin-top:36px}
 #cover .rain{position:absolute;right:90px;top:90px;bottom:90px;width:560px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end}
 #cover .rain span{font-family:Amiri,serif;font-size:58px;line-height:1.3;color:#5C7267;transition:color 1.2s}
-#cover .rain span.lit{color:var(--gold)}
+#cover .rain span.lit{color:var(--accent)}
 .waffle{display:grid;grid-template-columns:repeat(10,1fr);gap:9px;width:700px}
 .waffle i{aspect-ratio:1;border-radius:5px;background:#33463D;transition:background .5s}
 .on .waffle i.a{background:var(--bert)}.on .waffle i.b{background:var(--t5)}.on .waffle i.c{background:#8B9B92}
@@ -57,8 +57,13 @@ svg text{font-family:Figtree;fill:var(--sub);font-size:24px}
 #examples .chip{font-size:33px}
 #examples .col p:last-child{border-top:1px solid var(--line);padding-top:24px}
 #limits th,#limits td{text-align:left;width:50%;padding:26px 40px 26px 0;line-height:1.35}
-#limits th{color:var(--gold);font-weight:650}
+#limits th{color:var(--accent);font-weight:650}
 @media print{
   .waffle i.a{background:var(--bert)}.waffle i.b{background:var(--t5)}.waffle i.c{background:#8B9B92}
   .picks .chip.sel{background:var(--bert);color:#0E1814;font-weight:700}
 }
+#alone table{margin-top:32px}
+#alone th,#alone td{padding-top:28px;padding-bottom:28px}
+#combine .row{margin-top:56px}
+#semantic td,#semantic th{padding-top:26px;padding-bottom:26px}
+#semrows td:nth-child(3){color:var(--accent);font-weight:650}

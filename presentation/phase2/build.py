@@ -17,7 +17,13 @@ FONTS = [("Literata", "literata-latin-opsz-normal", "200 900", "normal"), ("Lite
 
 results = {name: json.loads((RESULTS / f"{file}.json").read_text(encoding="utf-8")) for name, file in {
     "editor": "bert-base-arabertv02_gold", "llm": "bert-base-arabertv02_silver", "para": "bert-base-arabertv02_augmented",
-    "coverage": "coverage", "boot": "bootstrap_test", "t5": "arat5v2_lora_silver", "comb": "combined"}.items() if (RESULTS / f"{file}.json").exists()}
+    "coverage": "coverage", "gate": "semantic_gate", "e5": "semantic_e5", "t5": "arat5v2_lora_silver", "comb": "combined"}.items()}
+# Include only the fields used by the offline slides.
+for key in ("editor", "llm", "para", "t5"):
+    results[key] = {k: v for k, v in results[key].items()
+                    if k in ("labels", "history", "trainable_params", "total_params", "test")}
+for key in ("editor", "llm", "para"):
+    results[key]["test"] = {"exact": results[key]["test"]["exact"]}
 case_ids = {"alcd_2030", "alcd_530"}
 predictions = json.loads((RESULTS / "predictions_silver.json").read_text(encoding="utf-8"))
 results["examples"] = {
@@ -29,10 +35,11 @@ if results["examples"].keys() != case_ids:
 faces = "".join(
     f"@font-face{{font-family:{n};font-weight:{w};font-style:{s};src:url(data:font/woff2;base64,"
     f"{base64.b64encode((HERE.parent / 'fonts' / (f + '.woff2')).read_bytes()).decode()})}}" for n, f, w, s in FONTS)
-if "t5" in results:
-    r = results["t5"]
-    r["pct"] = 100 * r["trainable_params"] / r["total_params"]
+r = results["t5"]
+r["pct"] = 100 * r["trainable_params"] / r["total_params"]
 html = (HERE / "slides.html").read_text(encoding="utf-8")
+if any(marker in html for marker in ("TITLE_", "TEXT_", "N_", "<!--RESULTS-->")):
+    raise ValueError("Unfinished slide content")
 html = html.replace("/*CSS*/", faces + (HERE / "deck.css").read_text(encoding="utf-8"))
 html = html.replace("/*DATA*/", f"const R={json.dumps(results, ensure_ascii=False)};").replace("/*JS*/", (HERE / "deck.js").read_text(encoding="utf-8"))
 html = html.replace("/*SLIDEJS*/", (HERE / "slides.js").read_text(encoding="utf-8") + "\nfit();show((+location.hash.slice(1)||1)-1);")

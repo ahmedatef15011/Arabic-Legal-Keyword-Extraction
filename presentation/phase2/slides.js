@@ -43,10 +43,10 @@ function lineChart(id,lines,{xs,xl,y0,y1,dy,xt}){const L=70,Rt=785,T=20,B=500,X=
 
  $('#tblalone').innerHTML=`<table><tr><th></th><th>F1@5 exact</th><th>F1@5 with shared words</th><th>Precision@5</th><th>Recall@5</th></tr>${row('arabert')}${row('arat5')}</table>`}
 {const A=R.comb.found_in_top5.availability,G=[["in training, under 5 uses",'In training, under 5 uses'],["never in training",'Never in training']];
- const B=500,Y=v=>v/10*380;let h=`<line x1="0" x2="1700" y1="${B}" y2="${B}" stroke="#64786E"/>`;
+ const B=500,Y=v=>v/10*380;let h=`<text x="0" y="30" style="font-size:26px">Share of these editor phrases each model matched exactly in its top five</text><line x1="0" x2="1700" y1="${B}" y2="${B}" stroke="#64786E"/>`;
  G.forEach(([k,t],g)=>{const x0=330+g*700;SYS.forEach((s,i)=>{const v=A[s][k].found_pct,x=x0+60+i*160,b=Math.max(Y(v),v>0?3:0);
-  h+=`<path class="grow" d="M${x} ${B}v${-b}${b>6?'q0-4 4-4h72q4 0 4 4':'h80'}v${b}z" fill="${COL[s]}"/><text x="${x+40}" y="${B-b-18}" text-anchor="middle" style="fill:#F4EEDF;font-size:30px;font-weight:600">${f1(v)}%</text>`});
-  h+=`<text x="${x0+180}" y="${B+46}" text-anchor="middle" style="fill:#F4EEDF;font-size:30px">${t}</text><text x="${x0+180}" y="${B+84}" text-anchor="middle">${A.arabert[k].n.toLocaleString('en')} keyphrases</text>`});
+  h+=`<path class="grow" d="M${x} ${B}v${-b}${b>6?'q0-4 4-4h72q4 0 4 4':'h80'}v${b}z" fill="${COL[s]}"/><text x="${x+40}" y="${B-b-18}" text-anchor="middle" style="fill:#F4EEDF;font-size:30px;font-weight:600">${f1(v)}%</text><text x="${x+40}" y="${B-b-58}" text-anchor="middle" style="font-size:24px">${Math.round(v*A[s][k].n/100)} of ${A[s][k].n}</text>`});
+  h+=`<text x="${x0+180}" y="${B+46}" text-anchor="middle" style="fill:#F4EEDF;font-size:30px">${t}</text><text x="${x0+180}" y="${B+84}" text-anchor="middle">${A.arabert[k].n.toLocaleString('en')} editor phrases in the test set</text>`});
  $('#avail').innerHTML=h}
 
 {const G=R.gate;

@@ -102,15 +102,15 @@ aside{display:none}</style></head><body><div id="stage">
   <p><b>How is it scored?</b> Best nonnegative cosine in each direction, harmonic mean per case, averaged over cases. Predictions were frozen before this analysis.</p></aside>
 </section>
 
-<section class="slide" id="takeaway" data-src="Test set, 467 cases.">
-  <h2>Writing keyphrases moved past the list’s limit</h2>
-  <div class="col" style="justify-content:center;gap:44px;max-width:1500px">
-    <p class="serif" style="font-size:50px">46% of the test answers were out of AraBERT’s reach. AraT5 still matched it on exact F1@5, <b style="color:var(--accent)">38.86</b> against <b>38.06</b>.</p>
-    <p>It wrote <b>32</b> editor phrases that a list cannot hold, and its suggestions were more precise, 45.1% against 38.4%.</p>
-    <p>Judged by meaning, its suggestions were closer to the editor’s: semantic precision <b>75.0</b> against <b>69.0</b>.</p>
-    <p class="sub small" style="border-top:1px solid var(--line);padding-top:32px">Next: merge synonyms with editor review, compare LoRA with full fine-tuning, and repeat with more random seeds.</p>
+<section class="slide" id="takeaway" data-src="">
+  <h2>A list caps what a model can find. Writing removes the cap.</h2>
+  <div class="steps">
+    <div><p class="label">The limit</p><p>A classifier can only choose labels it has seen often. Almost half of what editors write was never on its list.</p></div>
+    <div><p class="label">Our change</p><p>We let the model write keyphrases instead of choosing them, and LoRA let us train a large model on a free GPU.</p></div>
+    <div><p class="label">What it gained</p><p>It kept pace on what the list covers, reached answers the list cannot hold, and came closer in meaning to the editor.</p></div>
   </div>
   <aside><h3>Say (1 min)</h3><p>A classifier can only pick from what it has seen often enough. A generator can write the rest. Against a task where almost half the answers were unreachable for the classifier, AraT5 kept pace on exact matches, reached answers outside the list, and gave suggestions that were more precise and closer in meaning.</p><h3>If asked</h3><p><b>Is AraT5 better overall?</b> On exact F1 it matched; the interval includes zero. On shared words, precision and semantic F1 it is ahead with intervals above zero. Its recall is lower because it often returns fewer than five phrases.</p>
+  <p><b>What comes next?</b> Merge synonyms with editor review, compare LoRA with full fine-tuning, and repeat with more random seeds.</p>
   <p><b>What is left from Phase 1?</b> Merging synonyms, re-testing paraphrases with a fixed list, and cleaning corrupted keyphrases. Each needs AraBERT retrained.</p></aside>
 </section>
 

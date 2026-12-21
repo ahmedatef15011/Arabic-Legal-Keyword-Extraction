@@ -62,3 +62,8 @@ svg text{font-family:Figtree;fill:var(--sub);font-size:24px}
 #alone th,#alone td{padding-top:28px;padding-bottom:28px}
 #semantic td,#semantic th{padding-top:26px;padding-bottom:26px}
 #semrows tr:nth-child(2) td:nth-child(2){color:var(--accent);font-weight:650}
+
+#takeaway .steps{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:56px;align-content:center}
+#takeaway .steps>div{border-top:3px solid var(--accent);padding-top:32px}
+#takeaway .steps .label{font-size:26px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:24px}
+#takeaway .steps p:last-child{font-size:38px;line-height:1.4}

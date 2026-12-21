@@ -15,18 +15,26 @@ FONTS = [("Literata", "literata-latin-opsz-normal", "200 900", "normal"), ("Lite
          ("Figtree", "figtree-latin-wght-normal", "300 900", "normal"),
          ("Amiri", "amiri-arabic-400-normal", "400", "normal"), ("Amiri", "amiri-arabic-700-normal", "700", "normal")]
 
-results = {name: json.loads((RESULTS / f"{file}.json").read_text()) for name, file in {
+results = {name: json.loads((RESULTS / f"{file}.json").read_text(encoding="utf-8")) for name, file in {
     "editor": "bert-base-arabertv02_gold", "llm": "bert-base-arabertv02_silver", "para": "bert-base-arabertv02_augmented",
     "boot": "bootstrap_test", "t5": "arat5v2_lora_silver", "comb": "combined"}.items() if (RESULTS / f"{file}.json").exists()}
+case_ids = {"alcd_2030", "alcd_530"}
+predictions = json.loads((RESULTS / "predictions_silver.json").read_text(encoding="utf-8"))
+results["examples"] = {
+    row["id"]: {"editor": row["gold"], "picks": [phrase for phrase, _ in row["pred"][:5]]}
+    for row in predictions if row["id"] in case_ids
+}
+if results["examples"].keys() != case_ids:
+    raise ValueError("Missing AraBERT test example")
 faces = "".join(
     f"@font-face{{font-family:{n};font-weight:{w};font-style:{s};src:url(data:font/woff2;base64,"
     f"{base64.b64encode((HERE.parent / 'fonts' / (f + '.woff2')).read_bytes()).decode()})}}" for n, f, w, s in FONTS)
 if "t5" in results:
     r = results["t5"]
     r["pct"] = 100 * r["trainable_params"] / r["total_params"]
-html = (HERE / "slides.html").read_text()
-html = html.replace("/*CSS*/", faces + (HERE / "deck.css").read_text())
-html = html.replace("/*DATA*/", f"const R={json.dumps(results, ensure_ascii=False)};").replace("/*JS*/", (HERE / "deck.js").read_text())
-html = html.replace("/*SLIDEJS*/", (HERE / "slides.js").read_text() + "\nfit();show((+location.hash.slice(1)||1)-1);")
-(HERE.parent / "phase2.html").write_text(html)
+html = (HERE / "slides.html").read_text(encoding="utf-8")
+html = html.replace("/*CSS*/", faces + (HERE / "deck.css").read_text(encoding="utf-8"))
+html = html.replace("/*DATA*/", f"const R={json.dumps(results, ensure_ascii=False)};").replace("/*JS*/", (HERE / "deck.js").read_text(encoding="utf-8"))
+html = html.replace("/*SLIDEJS*/", (HERE / "slides.js").read_text(encoding="utf-8") + "\nfit();show((+location.hash.slice(1)||1)-1);")
+(HERE.parent / "phase2.html").write_text(html, encoding="utf-8")
 print("wrote", HERE.parent / "phase2.html", f"{len(html) / 1e6:.1f} MB")

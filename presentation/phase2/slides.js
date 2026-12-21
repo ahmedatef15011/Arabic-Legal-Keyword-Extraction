@@ -1,4 +1,15 @@
 // Drawings and small animations that belong to one slide.
+$$('[data-case]').forEach(column=>{
+  const {editor,picks}=R.examples[column.dataset.case];
+  for(const [selector,phrases] of [['.editor',editor],['.predictions',picks]]){
+    for(const phrase of phrases){
+      const chip=document.createElement('span');
+      chip.className=editor.includes(phrase)&&picks.includes(phrase)?'chip hit':'chip';
+      chip.textContent=phrase;
+      $(selector,column).append(chip);
+    }
+  }
+});
 const NS='http://www.w3.org/2000/svg';
 const AR=['تعويض','اختصاص','عقد اداري','حجية الامر المقضي','سبق الفصل في الدعوي','الضرر الاحتمالي','دعوي','قرار اداري'];
 $('.rain').innerHTML=AR.map((t,i)=>`<span class="${[1,3,4].includes(i)?'lit':''}">${t}</span>`).join('');
@@ -12,7 +23,6 @@ $$('.write').forEach(e=>{e.innerHTML=T5_2030.split(' ').map(x=>`<span class="w">
 const box=(x,y,w,h,o={})=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.r??12}" fill="${o.f||'#263931'}"/>`;
 const txt=(x,y,t,o={})=>`<text x="${x}" y="${y}" style="font-size:${o.s||28}px;fill:${o.c||'#F4EEDF'};font-weight:${o.w||400};${o.ar?'font-family:Amiri;direction:rtl;':''}" text-anchor="${o.a||'middle'}">${t}</text>`;
 const arrow=(x1,y,x2)=>`<path d="M${x1} ${y}H${x2-3}m-12-9 12 9-12 9" fill="none" stroke="#C3BEAE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`;
-const beams=['دعوي، سبق الفصل في الدعوي','دعوي، حجية الامر المقضي','دعوي، سبق الفصل في الدعوي، تعويض'];
 $('#howsvg').innerHTML=
  box(0,210,300,200)+txt(150,300,'Case summary',{w:600})+txt(150,342,'up to 384 pieces',{s:24,c:'#C3BEAE'})+arrow(312,310,368)+
  box(380,210,250,200)+txt(505,300,'Encoder',{w:600})+txt(505,342,'reads',{s:24,c:'#C3BEAE'})+arrow(642,310,698)+

@@ -65,6 +65,27 @@ aside{display:none}</style></head><body><div id="stage">
 
 <!--RESULTS-->
 
+<section class="slide" id="examples" data-src="AraBERT with Editor + LLM labels. Highlighted phrases match the editor exactly.">
+  <h2>When does AraBERT match the editor?</h2>
+  <div class="row">
+    <div class="col" data-case="alcd_2030">
+      <p><b>Prior judgment</b> <span class="sub small">alcd_2030</span></p>
+      <p class="sub small">Editor</p><div class="chips editor" lang="ar"></div>
+      <p class="sub small">AraBERT’s top five</p><div class="chips predictions" lang="ar"></div>
+      <p>AraBERT ranks all three editor phrases first. The two extra predictions lower precision.</p>
+    </div>
+    <div class="col" data-case="alcd_530">
+      <p><b>Potential harm</b> <span class="sub small">alcd_530</span></p>
+      <p class="sub small">Editor</p><div class="chips editor" lang="ar"></div>
+      <p class="sub small">AraBERT’s top five</p><div class="chips predictions" lang="ar"></div>
+      <p>AraBERT suggests “absence of harm.” The editor wrote “potential harm.” They share a word but differ in meaning.</p>
+    </div>
+  </div>
+  <aside><h3>Say (1 min)</h3><p>Read each row from right to left. In the wall dispute from earlier, the court had already ruled on the claim. AraBERT finds every editor phrase, even though it reverses the last two. Both still count at five.</p>
+  <p>On the right, look at the fourth prediction, <bdi lang="ar">انتفاء الضرر</bdi>. A word overlap measure can reward <bdi lang="ar">الضرر</bdi> even though the qualifier changes the meaning. That is why we lead with exact matches.</p>
+  <h3>If asked</h3><p>We chose these cases to illustrate how scoring works. The full test set tells us how often the models succeed.</p></aside>
+</section>
+
 <div id="bar"></div></div>
 <script>/*DATA*/
 /*JS*/

@@ -52,3 +52,7 @@ svg text{font-family:Figtree;fill:var(--sub);font-size:24px}
 .grow{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);transition:transform 1s var(--ease)}.on .grow{transform:none}
 @media print{.draw{stroke-dashoffset:0!important}.grow{transform:none}}
 @media (prefers-reduced-motion:reduce){.draw{stroke-dashoffset:0}}
+#examples [data-case]{display:grid;grid-template-rows:86px 44px 156px 44px 226px auto}
+#examples .chips{align-self:start}
+#examples .chip{font-size:33px}
+#examples .col p:last-child{border-top:1px solid var(--line);padding-top:24px}

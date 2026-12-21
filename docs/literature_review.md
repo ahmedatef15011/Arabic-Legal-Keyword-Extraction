@@ -30,7 +30,7 @@ A literature review summarizes what earlier work did on the same problem, what w
 
 | # | Paper | What it did | What we take from it |
 |---|---|---|---|
-| 10 | Wang et al. (2021). *Want To Reduce Labeling Cost? GPT-3 Can Help.* Findings of EMNLP. [aclanthology.org/2021.findings-emnlp.354](https://aclanthology.org/2021.findings-emnlp.354) | GPT-3 labels cost 50–96% less than human labels for the same downstream performance; mixing LLM and human labels works best. | Justifies **LLM labels**: an LLM labels the 7,385 BoG cases, mixed with ALCD gold. |
+| 10 | Wang et al. (2021). *Want To Reduce Labeling Cost? GPT-3 Can Help.* Findings of EMNLP. [aclanthology.org/2021.findings-emnlp.354](https://aclanthology.org/2021.findings-emnlp.354) | On the tasks they studied, GPT-3 reduced labeling costs by 50–96% at comparable downstream performance. Combining human and GPT-3 labels improved performance further. | Motivated testing Editor + LLM labels against Editor labels. We did not measure costs for Arabic legal cases. |
 | 11 | Gilardi, Alizadeh & Kubli (2023). *ChatGPT outperforms crowd workers for text-annotation tasks.* PNAS. [doi:10.1073/pnas.2305016120](https://pmc.ncbi.nlm.nih.gov/articles/PMC10372638) | ChatGPT annotations beat crowd workers on accuracy and agreement, at ~30× lower cost. | Supports LLM annotation, but performance varies by task, so we **validate** the LLM against human labels before using it. |
 | 12 | Dai et al. (2023). *AugGPT: Leveraging ChatGPT for Text Data Augmentation.* [arXiv:2302.13007](https://arxiv.org/abs/2302.13007) | Paraphrases training sentences with ChatGPT; beats older augmentation methods on few-shot classification. | Justifies the **paraphrases** variant: one LLM paraphrase per training case, train split only. |
 

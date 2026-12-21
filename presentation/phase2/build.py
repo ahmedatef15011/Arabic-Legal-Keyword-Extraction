@@ -24,14 +24,6 @@ for key in ("editor", "llm", "para", "t5"):
                     if k in ("labels", "history", "trainable_params", "total_params", "test")}
 for key in ("editor", "llm", "para"):
     results[key]["test"] = {"exact": results[key]["test"]["exact"]}
-case_ids = {"alcd_2030", "alcd_530"}
-predictions = json.loads((RESULTS / "predictions_silver.json").read_text(encoding="utf-8"))
-results["examples"] = {
-    row["id"]: {"editor": row["gold"], "picks": [phrase for phrase, _ in row["pred"][:5]]}
-    for row in predictions if row["id"] in case_ids
-}
-if results["examples"].keys() != case_ids:
-    raise ValueError("Missing AraBERT test example")
 faces = "".join(
     f"@font-face{{font-family:{n};font-weight:{w};font-style:{s};src:url(data:font/woff2;base64,"
     f"{base64.b64encode((HERE.parent / 'fonts' / (f + '.woff2')).read_bytes()).decode()})}}" for n, f, w, s in FONTS)

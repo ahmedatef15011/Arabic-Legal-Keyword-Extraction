@@ -33,6 +33,8 @@ svg text{font-family:Figtree;fill:var(--sub);font-size:24px}
 #bar{position:absolute;left:0;bottom:0;height:5px;background:var(--accent);transition:width .5s var(--ease)}
 /* slide-specific */
 #cover{justify-content:center}#cover h1{font-size:112px;line-height:1.06;max-width:1250px}#cover p{margin-top:36px}
+#cover .team{margin-top:110px;max-width:1100px;border-top:2px solid var(--accent);padding-top:30px}#cover .team .label{margin:0 0 18px;font-size:24px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+#cover .team ul{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px 60px}#cover .team li{font-family:Literata,serif;font-size:42px;line-height:1.25}
 #cover .rain{position:absolute;right:90px;top:90px;bottom:90px;width:560px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end}
 #cover .rain span{font-family:Amiri,serif;font-size:58px;line-height:1.3;color:#5C7267;transition:color 1.2s}
 #cover .rain span.lit{color:var(--accent)}
@@ -52,18 +54,11 @@ svg text{font-family:Figtree;fill:var(--sub);font-size:24px}
 .grow{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);transition:transform 1s var(--ease)}.on .grow{transform:none}
 @media print{.draw{stroke-dashoffset:0!important}.grow{transform:none}}
 @media (prefers-reduced-motion:reduce){.draw{stroke-dashoffset:0}}
-#examples [data-case]{display:grid;grid-template-rows:86px 44px 156px 44px 226px auto}
-#examples .chips{align-self:start}
-#examples .chip{font-size:33px}
-#examples .col p:last-child{border-top:1px solid var(--line);padding-top:24px}
-#limits th,#limits td{text-align:left;width:50%;padding:26px 40px 26px 0;line-height:1.35}
-#limits th{color:var(--accent);font-weight:650}
 @media print{
   .waffle i.a{background:var(--bert)}.waffle i.b{background:var(--t5)}.waffle i.c{background:#8B9B92}
   .picks .chip.sel{background:var(--bert);color:#0E1814;font-weight:700}
 }
 #alone table{margin-top:32px}
 #alone th,#alone td{padding-top:28px;padding-bottom:28px}
-#combine .row{margin-top:56px}
 #semantic td,#semantic th{padding-top:26px;padding-bottom:26px}
-#semrows td:nth-child(3){color:var(--accent);font-weight:650}
+#semrows tr:nth-child(2) td:nth-child(2){color:var(--accent);font-weight:650}

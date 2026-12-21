@@ -5,23 +5,23 @@ aside{display:none}</style></head><body><div id="stage">
 <section class="slide" id="cover">
   <h1>Can a model write what legal editors write?</h1>
   <p class="sub">Arabic legal keyphrases, final presentation</p>
-  <p style="margin-top:120px">Fares AbdelWahid, Ahmed Elbehiry, Hazem Amir, Seif Mohsen</p>
+  <div class="team"><p class="label">Presented by</p><ul><li>Fares AbdelWahid</li><li>Ahmed Elbehiry</li><li>Hazem Amir</li><li>Seif Mohsen</li></ul></div>
   <div class="rain" aria-hidden="true"></div>
-  <aside><h3>Say (30 s)</h3><p>A judge has already ruled on a claim. Which Arabic phrases would let an editor find that ruling later? We tested whether a model that writes phrases can recover answers our classifier cannot select. Then we asked if using both improves the shortlist.</p>
+  <aside><h3>Say (30 s)</h3><p>A judge has already ruled on a claim. Which Arabic phrases would let an editor find that ruling later? We tested whether a model that writes phrases can recover answers our classifier cannot select.</p>
   <h3>If asked</h3><p><b>What counts as success?</b> We measure agreement with the editor’s list for each case. A useful suggestion may still score zero if the editor chose different words.</p></aside>
 </section>
 
 <section class="slide" id="recap" data-src="Test set: 467 cases labelled by editors. F1@5: exact match, top 5 keyphrases.">
-  <h2>Editor + LLM labels worked best for AraBERT</h2>
-  <div class="row" style="align-items:center"><div class="col" style="flex:1.45">
-    <p class="small sub" style="margin-bottom:26px">AraBERT trained on three versions of the data, F1@5</p>
-    <div data-max="45" data-w="640" data-bars='[["Editor labels<br><span class=sub style=font-size:24px>2,171 cases</span>","editor.test.exact.F1@5","c-off"],["Editor + LLM labels<br><span class=sub style=font-size:24px>9,556 cases</span>","llm.test.exact.F1@5","c-bert"],["Editor + LLM labels<br>+ paraphrases<br><span class=sub style=font-size:24px>19,112 cases</span>","para.test.exact.F1@5","c-off"]]'></div>
+  <h2>Our baseline: AraBERT picks from a fixed list</h2>
+  <div class="row" style="align-items:center"><div class="col" style="flex:1.1;justify-content:center">
+    <p class="serif" style="font-size:180px;line-height:1;color:var(--bert)"><span data-v="llm.test.exact.F1@5" data-f="two"></span></p>
+    <p class="sub" style="margin-top:24px">AraBERT’s exact F1@5 on the test set</p>
   </div><div class="col" style="gap:34px">
     <p>Read a Saudi court case and give the keyphrases an editor would give it.</p>
     <p>Editors often describe a legal concept in words that never appear in the summary.</p>
     <p>AraBERT <b>picks</b> five keyphrases from a fixed list of 926. That was our model to beat.</p>
   </div></div>
-  <aside><h3>Say (1 min)</h3><p>We kept the strongest AraBERT setup from Phase 1. Editors supplied the original labels. An LLM labeled additional cases, and the final run added paraphrased copies. The middle bar was highest. Each model in the new comparison uses those same training cases.</p>
+  <aside><h3>Say (1 min)</h3><p>We kept the strongest AraBERT setup from Phase 1, trained on editor labels plus LLM labels. It scores 38.06. AraT5 uses exactly the same training cases.</p><p><b>If asked about Phase 1 variants:</b> editor labels only 36.47, editor + LLM 38.06, adding paraphrases 36.21.</p>
   <h3>If asked</h3><p><b>How do you calculate F1@5?</b> Take up to five distinct phrases. Precision divides the matches by the number returned. Recall divides by the number of editor phrases. We take their harmonic mean per case, then average over cases. Only editors supplied the validation and test references.</p></aside>
 </section>
 
@@ -38,12 +38,12 @@ aside{display:none}</style></head><body><div id="stage">
   <h3>If asked</h3><p><b>Why does the ceiling differ from coverage?</b> Coverage counts individual phrases. For each case the best possible five predictions give twice the number of available hits, capped at five hits, divided by five plus the number of editor phrases. Averaging these case scores gives 52.04. This bound applies when AraBERT returns five labels.</p></aside>
 </section>
 
-<section class="slide" id="pickwrite" data-src="Real test case alcd_2030. AraBERT outputs from its test predictions.">
+<section class="slide" id="pickwrite" data-src="A real test case.">
   <h2>AraT5 can write phrases beyond the list</h2>
   <p class="ar" style="font-size:36px;color:var(--sub);margin-bottom:44px">مطالبة المدعي بإزالة السور المقام على الأرض المخصصة لمواقف السيارات بجوار سكنه وتمكينه من الارتفاق بها - صدور حكم سابق عن ذات طلبات المدعي ... أثره : عدم جواز نظر الدعوى ؛ لسبق الفصل فيها</p>
   <div class="row"><div class="col"><p style="margin-bottom:24px"><i class="sw c-bert"></i><b>AraBERT picks</b> <span class="sub">from 926 labels</span></p><div class="picks"></div></div>
   <div class="col"><p style="margin-bottom:24px"><i class="sw c-t5"></i><b>AraT5 writes</b> <span class="sub">one word piece at a time</span></p><div class="write ar" lang="ar"></div>
-  <p class="sub" style="margin-top:40px">It can write a phrase that is not on any list. It can also write a phrase that does not exist.</p></div></div>
+  <p class="sub" style="margin-top:40px">It can write a phrase that is not on any list.</p></div></div>
   <aside><h3>Say (1 min)</h3><p>The claimant wanted a wall removed. A prior ruling on the same request matters more for indexing than the wall itself. AraBERT assigns each label a probability. AraT5 generates the actual Arabic text, including the commas between phrases. Watch how the two produce their answers.</p>
   <h3>If asked</h3><p><b>Why use a generator?</b> It can assemble a label that was too rare to make the list. It can also produce a plausible phrase that does not match the editor. We check those two possibilities separately.</p></aside>
 </section>
@@ -51,124 +51,67 @@ aside{display:none}</style></head><body><div id="stage">
 <section class="slide" id="how" data-src="Model: UBC-NLP/AraT5v2-base-1024 (Nagoudi et al., 2022).">
   <h2>How AraT5 turns one case into a ranked list</h2>
   <svg viewBox="0 0 1700 640" style="flex:1" id="howsvg"></svg>
-  <aside><h3>Say (1 min)</h3><p>The encoder reads the summary. The decoder predicts the next token at each step. Beam search keeps several candidate sequences. We evaluated two ways to read them. Take the highest scoring sequence alone, or visit the sequences in rank order and keep each normalized phrase the first time it appears.</p>
-  <h3>If asked</h3><p><b>How do you pick between them?</b> We use validation exact F1@5. A merged list can recover an extra phrase, but an extra wrong guess reduces precision. The separate combination experiment uses agreement across beams.</p></aside>
+  <aside><h3>Say (1 min)</h3><p>The encoder reads the summary. The decoder writes the answer word piece by word piece. Beam search keeps the five most likely answers, and we take the top one and split it at the commas into keyphrases.</p>
+  <h3>If asked</h3><p><b>Did you try merging the five answers?</b> Yes. Merging scored 36.31 on validation against 39.73 for the top answer, so we used the top answer.</p></aside>
 </section>
 
-<section class="slide" id="lora" data-src="LoRA: Hu et al., 2022. Rank 16, alpha 32, dropout 0.1, on the attention and feed-forward layers.">
+<section class="slide" id="lora" data-src="LoRA: Hu et al., 2022.">
   <h2>LoRA updates <span data-v="t5.pct" data-f="two"></span>% of the parameters</h2>
   <svg viewBox="0 0 1700 470" id="lorasvg" style="height:470px"></svg>
   <div class="row" style="margin-top:36px;flex:none"><p class="col"><span><b>Memory.</b> We only store gradients and optimizer states for the adapter weights. We can save the adapter separately.</span></p>
-  <p class="col"><span><b>Why we tried it.</b> In a separate Arabic sarcasm assignment, LoRA came close to full fine-tuning on MARBERTv2. The gap for AraT5 on legal cases remains unknown.</span></p></div>
-  <aside><h3>Say (1 min)</h3><p>The original attention and feed-forward weights stay frozen. For each adapted matrix, two narrow matrices learn an update. Their inner dimension is the rank. This cuts the number of gradients and optimizer states we need to store. A separate Arabic sarcasm assignment with MARBERTv2 motivated this choice.</p>
+  <p class="col"><span><b>Why it fits.</b> AraT5 has 374 million weights. LoRA let us train it on a free Colab GPU.</span></p></div>
+  <aside><h3>Say (1 min)</h3><p>The original attention and feed-forward weights stay frozen. For each adapted matrix, two narrow matrices learn an update. Their inner dimension is the rank. This cuts the number of gradients and optimizer states we need to store. That is what let a 374-million-weight model train on a free Colab GPU.</p>
+  <p><b>If asked why LoRA:</b> in a separate Arabic sarcasm assignment with MARBERTv2, LoRA scored 0.763 macro-F1 against 0.769 for full fine-tuning, in 2 instead of 5 minutes. Different task and model.</p>
   <h3>If asked</h3><p><b>Can you isolate the effect of LoRA?</b> No. AraBERT used full fine-tuning. The models also differ in architecture, input limits and training objective. A direct test would fine-tune all AraT5 weights on the same cases and repeat both methods with several seeds.</p></aside>
 </section>
 
-<section class="slide" id="train" data-src="Validation: 466 cases labelled by editors. AraT5 ran on a Colab T4 GPU.">
-  <h2>AraT5 peaked at epoch 14 on validation</h2>
+<section class="slide" id="train" data-src="Validation: 466 cases labelled by editors.">
+  <h2>AraT5 passed AraBERT on validation before we touched the test set</h2>
   <div class="row"><div class="col" style="flex:1.9"><p class="small sub" style="margin-bottom:10px">Validation F1@5 by epoch, with final scores at right</p><svg viewBox="0 0 1040 620" id="curve"></svg></div>
   <div class="col" style="gap:30px"><p><b>Kept the same as AraBERT:</b> the 9,556 training cases, the validation and test cases, and the scoring code.</p>
-  <p><b>Training differed.</b> AraBERT used full fine-tuning. AraT5 used LoRA and a longer input limit.</p>
-  <p>At epoch <span id="bestep"></span>, the best beam scored <b>39.73</b> and merged beams scored <b>36.31</b>. We chose the best beam before testing.</p></div></div>
-  <aside><h3>Say (1 min)</h3><p>Our validation score rose from 34.28 at the restart to 39.73. The merged list reached 36.31 at the same checkpoint, so we took the best beam for standalone predictions. After three lower epochs we stopped during epoch 18 and reloaded the best adapter. The validation score reproduced.</p><h3>If asked</h3><p><b>Was the run uninterrupted?</b> Colab disconnected after epoch 4. We restored the weights and learning-rate schedule but restarted the AdamW moments. The scoring command used zero patience to skip further updates.</p></aside>
+  <p>AraT5 peaked at epoch <span id="bestep"></span> with <b>39.73</b>, above AraBERT’s best of <b>38.72</b>. We kept that checkpoint and scored the test set once.</p></div></div>
+  <aside><h3>Say (1 min)</h3><p>Our validation score rose from 34.28 at the restart to 39.73. After three lower epochs we stopped during epoch 18 and reloaded the best adapter. The validation score reproduced.</p><h3>If asked</h3><p><b>Is the comparison fair?</b> Same data and scoring. AraBERT used full fine-tuning; AraT5 used LoRA and a longer input limit.</p><p><b>Was the run uninterrupted?</b> Colab disconnected after epoch 4. We restored the weights and learning-rate schedule but restarted the AdamW moments. The scoring command used zero patience to skip further updates.</p></aside>
 </section>
 
-<section class="slide" id="alone" data-src="Test set, 467 cases. Range: 95% interval from 2,000 paired bootstrap resamples.">
-  <h2>AraT5 gained more on word overlap than exact F1</h2>
+<section class="slide" id="alone" data-src="Test set, 467 cases.">
+  <h2>AraT5 matched AraBERT on exact F1 and pulled ahead on shared words</h2>
   <div id="tblalone"></div>
-  <p id="t_alone" style="margin-top:54px;max-width:1500px">AraT5 returned fewer than five phrases in <b>317 of 467 cases</b>. Its shorter lists had higher precision and lower recall. The exact F1 interval includes zero. Word overlap alone cannot establish legal equivalence.</p>
-  <aside><h3>Say (1 min)</h3><p>The exact gain is 0.80 points, with uncertainty on both sides of zero. The paired gain for partial F1 is 4.60 points. It measures shared words. Two phrases can share a word and still disagree about the legal issue.</p><h3>If asked</h3><p><b>Why does the partial difference look off by a hundredth?</b> We subtract the unrounded scores case by case, then round the mean. Each prediction receives token F1 against its best unused editor phrase. Each case has equal weight.</p></aside>
+  <p id="t_alone" style="margin-top:54px;max-width:1500px">This is despite 46% of the test answers sitting outside AraBERT’s list. AraT5’s suggestions were also more often right: <b>45.1%</b> precision against <b>38.4%</b>.</p>
+  <aside><h3>Say (1.5 min)</h3><p>On exact F1@5, AraT5 scored 38.86 against 38.06, so it at least matched the classifier while working on a task where almost half the answers are out of the classifier’s reach. On partial F1, which credits shared words, it gained 4.60 points, and that interval is clearly above zero. Its suggestions were right more often.</p><h3>If asked</h3><p><b>F1@3?</b> AraBERT 40.47, AraT5 38.94.</p><p><b>Is the exact gain significant?</b> No. Its 95% interval is −0.95 to +2.40, so we say “matched”. The partial gain, +2.98 to +6.15, is.</p><p><b>Why is recall lower?</b> AraT5 returned fewer than five phrases in 317 of 467 cases. Shorter lists raise precision and lower recall (36.82 against 42.27).</p><p><b>Why does the partial difference look off by a hundredth?</b> We subtract the unrounded scores case by case, then round the mean. Each prediction receives token F1 against its best unused editor phrase. Each case has equal weight.</p></aside>
 </section>
 
-<section class="slide" id="semantic" data-src="Exploratory SemF1@5 on 467 cases. Adapted from Wu, Yin and Chang (ACL 2024). Higher means closer wording in embedding space.">
-  <h2>AraT5 gained slightly on both similarity measures</h2>
-  <p class="sub">For each suggestion, find the closest editor phrase by cosine similarity. Repeat in the other direction and combine the two averages into F1.</p>
+<section class="slide" id="groups" data-src="Test set. Exact matches among the top five suggestions.">
+  <h2>AraT5 matched 32 editor phrases AraBERT can never pick</h2>
+  <div class="key" style="margin-bottom:20px"><span><i class="sw c-bert"></i>AraBERT</span><span><i class="sw c-t5"></i>AraT5</span></div>
+  <svg viewBox="0 0 1700 600" id="avail" style="flex:1;min-height:0"></svg>
+  <p class="small" style="margin-top:14px">For example, AraT5 matched an unseen phrase for unlicensed banking activity, <bdi class="ar" lang="ar">مزاولة اعمال مصرفية دون ترخيص</bdi>.</p>
+  <aside><h3>Say (1 min)</h3><p>These are the 1,106 editor phrases outside AraBERT’s list. AraBERT is at zero by design: those phrases are not in its list. AraT5 wrote 22 of the rare ones and 10 that never appeared in training at all. These are occurrences across cases, so a phrase can count again in another case.</p><p><b>If asked about phrases in the list:</b> AraT5 found 755 in-list phrases against 897 for AraBERT, because it returns shorter lists.</p><h3>If asked</h3><p><b>Did it invent useful phrases?</b> Of 176 returned phrases absent from training, 10 matched an editor phrase exactly. The others need review before we can call them useful. The bank licensing example shows one exact hit.</p></aside>
+</section>
+
+<section class="slide" id="semantic" data-src="Test set, 467 cases. Method adapted from Wu, Yin and Chang (ACL 2024).">
+  <h2>Judged by meaning, AraT5’s suggestions were closer to the editor’s</h2>
+  <p>Exact match gives zero to a phrase worded differently from the editor’s. Here an Arabic similarity model, <b>GATE-AraBERT</b>, scores how close in meaning each suggestion is to the editor phrases, from 0 to 100.</p>
   <table style="margin:48px 0">
-    <thead><tr><th>Similarity encoder</th><th>AraBERT</th><th>AraT5</th><th>Combined</th><th>AraT5 gain (95% interval)</th></tr></thead>
+    <thead><tr><th></th><th>Semantic precision<br><span class="small">suggestions close to an editor phrase</span></th><th>Semantic recall<br><span class="small">editor phrases close to a suggestion</span></th><th>Semantic F1</th></tr></thead>
     <tbody id="semrows"></tbody>
   </table>
-  <p><b>Why the scale matters.</b> When we paired AraT5 answers with other cases, GATE still scored <span data-v="gate.arat5.other_case_SemF1@5" data-f="two"></span> and E5 scored <span data-v="e5.arat5.other_case_SemF1@5" data-f="two"></span>. Neither score measures the percentage of legally correct answers.</p>
-  <p style="margin-top:32px">For the 1,436 editor phrases both models missed, GATE found almost identical average similarity to the closest suggestion, about 0.459 for each model.</p>
-  <aside><h3>Say (1 min)</h3><p>We asked whether different wording could hide a good answer. We kept the predictions fixed and used two pretrained encoders to measure closeness. Read across each row. Both favor AraT5 over AraBERT, but the size of the gain depends on the encoder. E5 gives even the wrong case a high score.</p>
-  <h3>If asked</h3><p><b>Why avoid a threshold?</b> E5 gives potential harm and absence of harm a cosine of 0.9154. GATE gives 0.467. Neither value determines legal equivalence. We have no human calibration for this corpus.</p>
-  <p><b>How did you score?</b> Average the best nonnegative cosine in each direction, take the harmonic mean per case and average across cases on a 100-point scale. The closest match can repeat. We shifted references by 20 nonzero offsets for the control. This exploratory analysis came after model selection.</p></aside>
+  <aside><h3>Say (1.5 min)</h3><p>Exact match cannot tell a near-miss from nonsense. So we turned every phrase into a vector with an Arabic sentence-similarity model, where similar meanings point the same way. For each suggestion we take its closest editor phrase. That is semantic precision. For each editor phrase we take its closest suggestion. That is semantic recall. AraT5 is ahead on precision by six points and ahead on F1.</p>
+  <p><b>If asked whether the scale means anything:</b> scored against a random other case’s labels, AraT5 gets only <span data-v="gate.arat5.other_case_SemF1@5" data-f="two"></span>, so the score halves for wrong answers. The F1 gain is +1.28, 95% interval +0.19 to +2.29.</p>
+  <h3>If asked</h3><p><b>Did you try another encoder?</b> Yes, multilingual E5. It agrees on the direction, +<span data-v="e5.arat5.minus_arabert.mean" data-f="two"></span>, but it scores even a random case at <span data-v="e5.arat5.other_case_SemF1@5" data-f="two"></span>, so it cannot separate right from wrong. That is why we report GATE.</p>
+  <p><b>Does this prove legal equivalence?</b> No. Similarity can reflect topic. A threshold would need phrases reviewed by legal editors. GATE gives potential harm and absence of harm a cosine of 0.467.</p>
+  <p><b>How is it scored?</b> Best nonnegative cosine in each direction, harmonic mean per case, averaged over cases. Predictions were frozen before this analysis.</p></aside>
 </section>
 
-<section class="slide" id="combine" data-src="The weight was chosen on validation only. Test set, 467 cases, F1@5 exact.">
-  <h2>Combining the models gained 0.62 over AraBERT</h2>
-  <p style="font-size:38px;margin-bottom:50px">score = <i class="sw c-bert"></i>AraBERT probability + <b id="wt"></b> × <i class="sw c-t5"></i>fraction of beams containing the phrase</p>
-  <div class="row"><div class="col" style="flex:1.15"><p class="small sub" style="margin-bottom:26px">F1@5 on the test set</p>
-  <div data-max="50" data-w="640" data-bars='[["AraBERT","comb.test.arabert.exact.F1@5","c-bert"],["AraT5","comb.test.arat5.exact.F1@5","c-t5"],["Combined","comb.test.combined.exact.F1@5","c-mix"]]'></div></div>
-  <div class="col"><p class="small sub" style="margin-bottom:10px">Gain over AraBERT, with 95% interval</p><svg viewBox="0 0 760 330" id="forest"></svg></div></div>
-  <aside><h3>Say (1 min)</h3><p>We kept the top ten saved classifier candidates and added phrases from the beams. A phrase in every beam gets the full bonus. The validation search chose a weight of 0.15. We ranked the pooled phrases and kept five. The combined gain over AraBERT was small, with the interval just above zero.</p><h3>If asked</h3><p><b>Why combine if AraT5 has higher F1@5?</b> The combination returned five phrases for every case and reached 42.93 recall, compared with 36.82 for AraT5. These intervals compare each system with AraBERT. We did not test a direct difference between the combination and AraT5.</p></aside>
-</section>
-
-<section class="slide" id="groups" data-src="Exact matches among the top five, as a percentage of each group of editor phrases.">
-  <h2>AraT5 matched 32 phrases outside the list</h2>
-  <div class="key" style="margin-bottom:20px"><span><i class="sw c-bert"></i>AraBERT</span><span><i class="sw c-t5"></i>AraT5</span><span><i class="sw c-mix"></i>Combined</span></div>
-  <svg viewBox="0 0 1700 600" id="avail" style="flex:1;min-height:0"></svg>
-  <p class="small" style="margin-top:14px">In case alcd_1628, AraT5 matched an unseen phrase for unlicensed banking activity, <bdi class="ar" lang="ar">مزاولة اعمال مصرفية دون ترخيص</bdi>.</p>
-  <aside><h3>Say (1 min)</h3><p>AraT5 found 22 of the 316 rare occurrences and 10 of the 790 unseen ones. In return it found 755 in-list phrases, compared with 897 for AraBERT. The combined list found 900 in-list and 12 outside. These are occurrences across cases, so a phrase can count again in another case.</p><h3>If asked</h3><p><b>Did it invent useful phrases?</b> Of 176 returned phrases absent from training, 10 matched an editor phrase exactly. The others need review before we can call them useful. The bank licensing example shows one exact hit.</p></aside>
-</section>
-
-<section class="slide" id="position" data-src="Editors write keyphrases from general to specific. Test set, top 5 predictions.">
-  <h2>All systems missed most later editor phrases</h2>
-  <div class="row"><div class="col" style="flex:1.9"><p class="small sub" style="margin-bottom:10px">Editor keyphrases found, by their place in the editor’s list (%)</p><svg viewBox="0 0 1040 620" id="pos"></svg></div><div class="col" style="gap:32px;justify-content:center"><p>The combined model found <b>80.7%</b> of first phrases and <b>11.0%</b> of phrases in fifth place or later.</p><p>Later phrases often describe details that make similar cases easier to distinguish.</p></div></div>
-  <aside><h3>Say (1 min)</h3><p>We grouped each reference by where the editor placed it, then checked whether the system returned it anywhere in the top five. All systems show a steep decline. A system can identify the main topic and still miss the detail a researcher wants.</p><h3>If asked</h3><p><b>Does order explain the decline?</b> This is an association. Later phrases can also be rarer or longer. The final group pools every position from fifth onward.</p></aside>
-</section>
-
-<section class="slide" id="topk" data-src="Test set, exact match.">
-  <h2>The combined model led at three suggestions</h2>
-  <div class="row"><div class="col" style="flex:1.9"><p class="small sub" style="margin-bottom:10px">Exact F1 by maximum number of suggestions</p><svg viewBox="0 0 1040 620" id="kchart"></svg></div><div class="col" style="gap:32px;justify-content:center"><p>At three suggestions, combined F1 reached <b>40.83</b>. At five, AraT5 had the highest observed F1 at <b>38.86</b>.</p><p>We kept F1@5 as the main comparison throughout.</p></div></div>
-  <aside><h3>Say (1 min)</h3><p>Reading across the chart answers a practical question. How many suggestions should an editor review? Adding guesses may help recall while reducing precision. AraT5 often ends its answer before five, so the last two points change very little.</p><h3>If asked</h3><p><b>Would you deploy the top three?</b> This curve describes the held-out results. We would choose a display length on a new validation study with editors before making a product decision.</p></aside>
-</section>
-
-<section class="slide" id="examples" data-src="AraBERT with Editor + LLM labels. Highlighted phrases match the editor exactly.">
-  <h2>Both models missed the potential harm label</h2>
-  <div class="row">
-    <div class="col" data-case="alcd_2030">
-      <p><b>Prior judgment</b> <span class="sub small">alcd_2030</span></p>
-      <p class="sub small">Editor</p><div class="chips editor" lang="ar"></div>
-      <p class="sub small">AraBERT’s top five</p><div class="chips predictions" lang="ar"></div>
-      <p>AraBERT finds all three. AraT5 suggests jurisdiction instead and misses all three.</p>
-    </div>
-    <div class="col" data-case="alcd_530">
-      <p><b>Potential harm</b> <span class="sub small">alcd_530</span></p>
-      <p class="sub small">Editor</p><div class="chips editor" lang="ar"></div>
-      <p class="sub small">AraBERT’s top five</p><div class="chips predictions" lang="ar"></div>
-      <p>AraBERT suggests absence of harm. AraT5 suggests compensation and absence of fault. Neither matches potential harm.</p>
-    </div>
+<section class="slide" id="takeaway" data-src="Test set, 467 cases.">
+  <h2>Writing keyphrases moved past the list’s limit</h2>
+  <div class="col" style="justify-content:center;gap:44px;max-width:1500px">
+    <p class="serif" style="font-size:50px">46% of the test answers were out of AraBERT’s reach. AraT5 still matched it on exact F1@5, <b style="color:var(--accent)">38.86</b> against <b>38.06</b>.</p>
+    <p>It wrote <b>32</b> editor phrases that a list cannot hold, and its suggestions were more precise, 45.1% against 38.4%.</p>
+    <p>Judged by meaning, its suggestions were closer to the editor’s: semantic precision <b>75.0</b> against <b>69.0</b>.</p>
+    <p class="sub small" style="border-top:1px solid var(--line);padding-top:32px">Next: merge synonyms with editor review, compare LoRA with full fine-tuning, and repeat with more random seeds.</p>
   </div>
-  <aside><h3>Say (1 min)</h3><p>Read each row from right to left. In the wall dispute from earlier, the court had already ruled on the claim. AraBERT finds every editor phrase, even though it reverses the last two. Both still count at five. The combined list recovers all three too.</p>
-  <p>On the right, look at the fourth prediction, <bdi lang="ar">انتفاء الضرر</bdi>. A word overlap measure can reward <bdi lang="ar">الضرر</bdi> even though the qualifier changes the meaning. That is why we lead with exact matches. AraT5 wrote تعويض، انتفاء ركن الخطا.</p>
-  <h3>If asked</h3><p>We chose these cases to illustrate how scoring works. The full test set tells us how often the models succeed.</p></aside>
-</section>
-
-<section class="slide" id="limits" data-src="AraBERT label counts come from the Editor + LLM labels and paraphrase runs.">
-  <h2>What we still need to test</h2>
-  <p style="margin-bottom:42px">We deferred three changes from Phase 1 because each requires retraining AraBERT.</p>
-  <table>
-    <thead><tr><th>Limitation</th><th>Next experiment</th></tr></thead>
-    <tbody>
-      <tr><td>Exact matching can penalize synonyms.</td><td>Have editors verify equivalent phrases and merge them before retraining.</td></tr>
-      <tr><td>Adding paraphrases also expanded the list from <span data-v="llm.labels" data-f="n"></span> to <span data-v="para.labels" data-f="n"></span> labels.</td><td>Keep the original list fixed so we can isolate the effect of paraphrasing.</td></tr>
-      <tr><td>Some editor keyphrases contain corrupted text.</td><td>Check damaged phrases against the original records and correct them before training.</td></tr>
-    </tbody>
-  </table>
-  <p style="margin-top:54px"><b>AraT5.</b> Compare LoRA with full fine-tuning and repeat the runs with different random seeds to measure how much the scores vary.</p>
-  <aside><h3>Say (1 min)</h3><p>The harm example shows why an editor needs to check synonyms. Sharing a word alone is too weak a reason to merge two phrases.</p>
-  <p>Paraphrases gave rare phrases another chance to pass the frequency cutoff. That changed the choices available to AraBERT. Keeping the list fixed would let us ask whether the new wording itself helps.</p>
-  <h3>If asked</h3><p>We have no full fine-tuning comparison for AraT5 on legal cases. Resampling test cases cannot tell us how much training would change with a different random seed.</p></aside>
-</section>
-
-<section class="slide" id="takeaway" data-src="467 test cases. Differences use paired bootstrap intervals across cases.">
-  <h2>AraT5 traded recall for higher precision</h2>
-  <div class="col" style="justify-content:center;gap:48px;max-width:1500px">
-    <p class="serif" style="font-size:50px">AraT5 scored <b style="color:var(--accent)">38.86</b> exact F1@5 against <b>38.06</b> for AraBERT. The interval leaves the winner uncertain.</p>
-    <p>It matched 32 editor phrases outside the list, but found 142 fewer inside it. Shorter answers helped precision at the expense of recall.</p>
-    <p>Word overlap improved by 4.60 points. Both similarity measures also rose slightly. Legal editors would still need to verify the meaning.</p>
-  </div>
-  <aside><h3>Say (30 s)</h3><p>Generation gave us genuine new matches. For a full list of five suggestions, the combined method kept recall high. To measure legal equivalence, we would ask reviewers to compare phrases without seeing the system names.</p><h3>If asked</h3><p><b>Why avoid a cosine cutoff?</b> Similarity can reflect topic alone. We would calibrate a threshold on independently reviewed validation pairs and apply the same rule to every model.</p></aside>
+  <aside><h3>Say (1 min)</h3><p>A classifier can only pick from what it has seen often enough. A generator can write the rest. Against a task where almost half the answers were unreachable for the classifier, AraT5 kept pace on exact matches, reached answers outside the list, and gave suggestions that were more precise and closer in meaning.</p><h3>If asked</h3><p><b>Is AraT5 better overall?</b> On exact F1 it matched; the interval includes zero. On shared words, precision and semantic F1 it is ahead with intervals above zero. Its recall is lower because it often returns fewer than five phrases.</p>
+  <p><b>What is left from Phase 1?</b> Merging synonyms, re-testing paraphrases with a fixed list, and cleaning corrupted keyphrases. Each needs AraBERT retrained.</p></aside>
 </section>
 
 <div id="bar"></div></div>

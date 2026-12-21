@@ -16,7 +16,11 @@ htmlcov/
 
 # Secrets and model checkpoints
 .env
-models/
+models/*
+!models/arat5v2_lora_silver/
+models/arat5v2_lora_silver/*
+!models/arat5v2_lora_silver/last.pt
+!models/arat5v2_lora_silver/adapter_config.json
 
 # Rebuilt by `python -m src.build_dataset`
 data/processed/cases.parquet

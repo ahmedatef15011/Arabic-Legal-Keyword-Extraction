@@ -58,8 +58,8 @@ aside{display:none}</style></head><body><div id="stage">
   <h2>LoRA: train <span data-v="t5.pct"></span>% of the model and freeze the rest</h2>
   <svg viewBox="0 0 1700 470" id="lorasvg" style="height:470px"></svg>
   <div class="row" style="margin-top:36px;flex:none"><p class="col"><span><b>Why.</b> We had one short training window. LoRA needs less memory and less time, and saves a small add-on file instead of a full copy of the model.</span></p>
-  <p class="col"><span><b>What we expected to lose.</b> Little. In a separate class assignment (Arabic sarcasm), LoRA scored 0.763 and full fine-tuning 0.769. We did not repeat that comparison here.</span></p></div>
-  <aside><h3>Say (1 min 15)</h3><p>The original weights W stay frozen. Next to each one we add two thin matrices, A and B, and only those learn. Their product is a small correction to W. So we train under 7 million numbers instead of 374 million. In another assignment on another task we saw LoRA come very close to full fine-tuning, which is why we were comfortable choosing it. That is evidence from another task, not a result of this project.</p>
+  <p class="col"><span><b>Why we tried it.</b> In a separate Arabic sarcasm assignment, LoRA came close to full fine-tuning on MARBERTv2. The gap for AraT5 on legal cases remains unknown.</span></p></div>
+  <aside><h3>Say (1 min 15)</h3><p>The original weights W stay frozen. Next to each one we add two thin matrices, A and B, and only those learn. Their product is a small correction to W. So we train under 7 million numbers instead of 374 million. In a separate assignment on Arabic sarcasm with MARBERTv2 we saw LoRA come very close to full fine-tuning, which is why we were comfortable choosing it. That is evidence from another task, not a result of this project.</p>
   <h3>If asked</h3><p><b>What is the rank?</b> The width of A and B. Rank 16 means the correction can only change W in 16 directions.<br><b>Would full fine-tuning be better here?</b> Maybe. We did not test it, and it is the first thing on our future work list.<br><b>Why was AraBERT fully trained and AraT5 not?</b> AraBERT is smaller and was already done. So part of any gap between them could come from LoRA.</p></aside>
 </section>
 
@@ -84,6 +84,23 @@ aside{display:none}</style></head><body><div id="stage">
   <aside><h3>Say (1 min)</h3><p>Read each row from right to left. In the wall dispute from earlier, the court had already ruled on the claim. AraBERT finds every editor phrase, even though it reverses the last two. Both still count at five.</p>
   <p>On the right, look at the fourth prediction, <bdi lang="ar">انتفاء الضرر</bdi>. A word overlap measure can reward <bdi lang="ar">الضرر</bdi> even though the qualifier changes the meaning. That is why we lead with exact matches.</p>
   <h3>If asked</h3><p>We chose these cases to illustrate how scoring works. The full test set tells us how often the models succeed.</p></aside>
+</section>
+
+<section class="slide" id="limits" data-src="AraBERT label counts come from the Editor + LLM labels and paraphrase runs.">
+  <h2>What we still need to test</h2>
+  <p style="margin-bottom:42px">We deferred three changes from Phase 1 because each requires retraining AraBERT.</p>
+  <table>
+    <thead><tr><th>Limitation</th><th>Next experiment</th></tr></thead>
+    <tbody>
+      <tr><td>Exact matching can penalize synonyms.</td><td>Have editors verify equivalent phrases and merge them before retraining.</td></tr>
+      <tr><td>Adding paraphrases also expanded the list from <span data-v="llm.labels" data-f="n"></span> to <span data-v="para.labels" data-f="n"></span> labels.</td><td>Keep the original list fixed so we can isolate the effect of paraphrasing.</td></tr>
+      <tr><td>Some editor keyphrases contain corrupted text.</td><td>Check damaged phrases against the original records and correct them before training.</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:54px"><b>AraT5.</b> Compare LoRA with full fine-tuning and repeat the runs with different random seeds to measure how much the scores vary.</p>
+  <aside><h3>Say (1 min)</h3><p>The harm example shows why an editor needs to check synonyms. Sharing a word alone is too weak a reason to merge two phrases.</p>
+  <p>Paraphrases gave rare phrases another chance to pass the frequency cutoff. That changed the choices available to AraBERT. Keeping the list fixed would let us ask whether the new wording itself helps.</p>
+  <h3>If asked</h3><p>We have no full fine-tuning comparison for AraT5 on legal cases. Resampling test cases cannot tell us how much training would change with a different random seed.</p></aside>
 </section>
 
 <div id="bar"></div></div>

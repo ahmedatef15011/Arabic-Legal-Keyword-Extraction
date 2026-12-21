@@ -1,0 +1,32 @@
+"""Build the Phase 2 deck: python presentation/phase2/build.py
+
+Writes presentation/phase2.html, one offline file (fonts, results and script
+inlined). Numbers come from reports/results/*.json. Pages for the PDF backup
+are printed from the same file.
+"""
+
+import base64
+import json
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+RESULTS = HERE.parents[1] / "reports" / "results"
+FONTS = [("Literata", "literata-latin-opsz-normal", "200 900", "normal"), ("Literata", "literata-latin-wght-italic", "200 900", "italic"),
+         ("Figtree", "figtree-latin-wght-normal", "300 900", "normal"),
+         ("Amiri", "amiri-arabic-400-normal", "400", "normal"), ("Amiri", "amiri-arabic-700-normal", "700", "normal")]
+
+results = {name: json.loads((RESULTS / f"{file}.json").read_text()) for name, file in {
+    "editor": "bert-base-arabertv02_gold", "llm": "bert-base-arabertv02_silver", "para": "bert-base-arabertv02_augmented",
+    "boot": "bootstrap_test", "t5": "arat5v2_lora_silver", "comb": "combined"}.items() if (RESULTS / f"{file}.json").exists()}
+faces = "".join(
+    f"@font-face{{font-family:{n};font-weight:{w};font-style:{s};src:url(data:font/woff2;base64,"
+    f"{base64.b64encode((HERE.parent / 'fonts' / (f + '.woff2')).read_bytes()).decode()})}}" for n, f, w, s in FONTS)
+if "t5" in results:
+    r = results["t5"]
+    r["pct"] = 100 * r["trainable_params"] / r["total_params"]
+html = (HERE / "slides.html").read_text()
+html = html.replace("/*CSS*/", faces + (HERE / "deck.css").read_text())
+html = html.replace("/*DATA*/", f"const R={json.dumps(results, ensure_ascii=False)};").replace("/*JS*/", (HERE / "deck.js").read_text())
+html = html.replace("/*SLIDEJS*/", (HERE / "slides.js").read_text() + "\nfit();show((+location.hash.slice(1)||1)-1);")
+(HERE.parent / "phase2.html").write_text(html)
+print("wrote", HERE.parent / "phase2.html", f"{len(html) / 1e6:.1f} MB")

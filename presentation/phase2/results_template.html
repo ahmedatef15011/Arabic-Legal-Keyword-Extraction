@@ -1,0 +1,43 @@
+<section class="slide" id="train" data-src="Validation: 466 cases labelled by editors. AraT5 ran on a Colab T4 GPU.">
+  <h2>TITLE_TRAIN</h2>
+  <div class="row"><div class="col" style="flex:1.9"><p class="small sub" style="margin-bottom:10px">Validation F1@5 after each epoch</p><svg viewBox="0 0 1040 620" id="curve"></svg></div>
+  <div class="col" style="gap:30px"><p><b>Kept the same as AraBERT:</b> the 9,556 training cases, the validation and test cases, and the scoring code.</p>
+  <p><b>Only the model changed,</b> so the difference in score comes from the model and how it was trained.</p>
+  <p>We kept the epoch with the best validation score (epoch <span id="bestep"></span>). The test set was scored once, at the end.</p></div></div>
+  <aside>N_TRAIN</aside>
+</section>
+
+<section class="slide" id="alone" data-src="Test set, 467 cases. Range: 95% interval from 2,000 paired bootstrap resamples.">
+  <h2>TITLE_ALONE</h2>
+  <div id="tblalone"></div>
+  <p id="t_alone" style="margin-top:54px;max-width:1500px">TEXT_ALONE</p>
+  <aside>N_ALONE</aside>
+</section>
+
+<section class="slide" id="combine" data-src="The weight was chosen on validation only. Test set, 467 cases, F1@5 exact.">
+  <h2>TITLE_COMBINE</h2>
+  <p style="font-size:38px;margin-bottom:50px">score = <i class="sw c-bert"></i>AraBERT probability + <b id="wt"></b> × <i class="sw c-t5"></i>share of AraT5’s five answers that contain the keyphrase</p>
+  <div class="row"><div class="col" style="flex:1.15"><p class="small sub" style="margin-bottom:26px">F1@5 on the test set</p>
+  <div data-max="50" data-w="640" data-bars='[["AraBERT","comb.test.arabert.exact.F1@5","c-bert"],["AraT5","comb.test.arat5.exact.F1@5","c-t5"],["Combined","comb.test.combined.exact.F1@5","c-mix"]]'></div></div>
+  <div class="col"><p class="small sub" style="margin-bottom:10px">Gain over AraBERT, with 95% interval</p><svg viewBox="0 0 760 330" id="forest"></svg></div></div>
+  <aside>N_COMBINE</aside>
+</section>
+
+<section class="slide" id="groups" data-src="Share of the 2,425 editor keyphrases that appear in each model’s top 5.">
+  <h2>TITLE_GROUPS</h2>
+  <div class="key" style="margin-bottom:20px"><span><i class="sw c-bert"></i>AraBERT</span><span><i class="sw c-t5"></i>AraT5</span><span><i class="sw c-mix"></i>Combined</span></div>
+  <svg viewBox="0 0 1700 600" id="avail" style="flex:1;min-height:0"></svg>
+  <aside>N_GROUPS</aside>
+</section>
+
+<section class="slide" id="position" data-src="Editors write keyphrases from general to specific. Test set, top 5 predictions.">
+  <h2>TITLE_POSITION</h2>
+  <div class="row"><div class="col" style="flex:1.9"><p class="small sub" style="margin-bottom:10px">Editor keyphrases found, by their place in the editor’s list (%)</p><svg viewBox="0 0 1040 620" id="pos"></svg></div><div class="col" style="gap:32px;justify-content:center">TEXT_POSITION</div></div>
+  <aside>N_POSITION</aside>
+</section>
+
+<section class="slide" id="topk" data-src="Test set, exact match.">
+  <h2>TITLE_TOPK</h2>
+  <div class="row"><div class="col" style="flex:1.9"><p class="small sub" style="margin-bottom:10px">F1 when the model returns 1 to 5 keyphrases</p><svg viewBox="0 0 1040 620" id="kchart"></svg></div><div class="col" style="gap:32px;justify-content:center">TEXT_TOPK</div></div>
+  <aside>N_TOPK</aside>
+</section>

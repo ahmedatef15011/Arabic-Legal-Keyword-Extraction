@@ -17,7 +17,7 @@ FONTS = [("Literata", "literata-latin-opsz-normal", "200 900", "normal"), ("Lite
 
 results = {name: json.loads((RESULTS / f"{file}.json").read_text(encoding="utf-8")) for name, file in {
     "editor": "bert-base-arabertv02_gold", "llm": "bert-base-arabertv02_silver", "para": "bert-base-arabertv02_augmented",
-    "boot": "bootstrap_test", "t5": "arat5v2_lora_silver", "comb": "combined"}.items() if (RESULTS / f"{file}.json").exists()}
+    "coverage": "coverage", "boot": "bootstrap_test", "t5": "arat5v2_lora_silver", "comb": "combined"}.items() if (RESULTS / f"{file}.json").exists()}
 case_ids = {"alcd_2030", "alcd_530"}
 predictions = json.loads((RESULTS / "predictions_silver.json").read_text(encoding="utf-8"))
 results["examples"] = {

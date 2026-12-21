@@ -7,60 +7,61 @@ aside{display:none}</style></head><body><div id="stage">
   <p class="sub">Arabic legal keyphrases, final presentation</p>
   <p style="margin-top:120px">Fares AbdelWahid, Ahmed Elbehiry, Hazem Amir, Seif Mohsen</p>
   <div class="rain" aria-hidden="true"></div>
-  <aside><h3>Say (30 s)</h3><p>Last time we showed a model that picks keyphrases for a court case. Today: a second model that writes them, what we get from using both, and where they still fail.</p></aside>
+  <aside><h3>Say (30 s)</h3><p>A judge has already ruled on a claim. Which Arabic phrases would let an editor find that ruling later? We tested whether a model that writes phrases can recover answers our classifier cannot select. Then we asked if using both improves the shortlist.</p>
+  <h3>If asked</h3><p><b>What counts as success?</b> We measure agreement with the editor’s list for each case. A useful suggestion may still score zero if the editor chose different words.</p></aside>
 </section>
 
 <section class="slide" id="recap" data-src="Test set: 467 cases labelled by editors. F1@5: exact match, top 5 keyphrases.">
-  <h2>Last time: more cases helped, paraphrased copies did not</h2>
+  <h2>AraBERT scored highest with Editor + LLM labels</h2>
   <div class="row" style="align-items:center"><div class="col" style="flex:1.45">
     <p class="small sub" style="margin-bottom:26px">AraBERT trained on three versions of the data, F1@5</p>
     <div data-max="45" data-w="640" data-bars='[["Editor labels<br><span class=sub style=font-size:24px>2,171 cases</span>","editor.test.exact.F1@5","c-off"],["Editor + LLM labels<br><span class=sub style=font-size:24px>9,556 cases</span>","llm.test.exact.F1@5","c-bert"],["Editor + LLM labels<br>+ paraphrases<br><span class=sub style=font-size:24px>19,112 cases</span>","para.test.exact.F1@5","c-off"]]'></div>
   </div><div class="col" style="gap:34px">
-    <p>The task: read a Saudi court case and give the keyphrases an editor would give it.</p>
-    <p>About 90% of those keyphrases never appear in the case text, so copying words out of the text cannot work.</p>
+    <p>Read a Saudi court case and give the keyphrases an editor would give it.</p>
+    <p>Editors often describe a legal concept in words that never appear in the summary.</p>
     <p>AraBERT <b>picks</b> five keyphrases from a fixed list of 926. That was our model to beat.</p>
   </div></div>
-  <aside><h3>Say (1 min)</h3><p>One slide of recap. We renamed the training sets so the name says what is inside. "Editor labels" are the human ones. "Editor + LLM labels" adds 7,385 cases from the same court that an LLM labelled. The third adds a paraphrase of every case. The middle one won, so everything today uses it.</p>
-  <h3>If asked</h3><p><b>Why did paraphrases hurt?</b> Every copy counts its keyphrases twice, so rare ones pass the five-use limit and the list grows from 926 to 1,728 with few real examples each.<br><b>Can you trust LLM labels?</b> We checked them against editors on validation (F1@5 35.4), and they are never used in validation or test.</p></aside>
+  <aside><h3>Say (1 min)</h3><p>We kept the strongest AraBERT setup from Phase 1. Editors supplied the original labels. An LLM labeled additional cases, and the final run added paraphrased copies. The middle bar was highest. Each model in the new comparison uses those same training cases.</p>
+  <h3>If asked</h3><p><b>How do you calculate F1@5?</b> Take up to five distinct phrases. Precision divides the matches by the number returned. Recall divides by the number of editor phrases. We take their harmonic mean per case, then average over cases. Only editors supplied the validation and test references.</p></aside>
 </section>
 
 <section class="slide" id="ceiling" data-src="All 2,425 editor keyphrases of the 467 test cases.">
-  <h2>A fixed list cannot reach almost half of the answers</h2>
+  <h2>Almost half the editor phrases fall outside the list</h2>
   <div class="row" style="align-items:center"><div class="waffle"></div>
   <div class="col" style="gap:36px">
     <p><i class="sw c-bert"></i><b>54%</b> are in AraBERT’s list of 926</p>
     <p><i class="sw c-t5"></i><b>13%</b> were seen in training, but fewer than 5 times, so they were left out of the list</p>
     <p><i class="sw" style="background:#8B9B92"></i><b>33%</b> were never seen in training</p>
-    <p data-step="1" style="border-top:1px solid var(--line);padding-top:36px">Even a perfect picker, always choosing the right labels from the list, stops at <b style="color:var(--gold)">F1@5 = 52</b>. AraBERT reached <span data-v="llm.test.exact.F1@5"></span>.</p>
+    <p data-step="1" style="border-top:1px solid var(--line);padding-top:36px">Even a perfect picker, always choosing the right labels from the list, stops at <b style="color:var(--gold)">F1@5 = <span data-v="coverage.fixed_five_ceiling" data-f="two"></span></b>. AraBERT reached <span data-v="llm.test.exact.F1@5"></span>.</p>
   </div></div>
-  <aside><h3>Say (1 min 15)</h3><p>Each square is 1% of the keyphrases editors wrote for the test cases. Blue ones AraBERT can choose. The others it can never output, however long we train it. (Click) We computed the ceiling: a perfect model with this list gets 52, not 100. That is why we did not just tune AraBERT more. We needed a model without a list.</p>
-  <h3>If asked</h3><p><b>Why not lower the five-use limit?</b> The paraphrase run is a hint: a list of 1,728 with few examples each scored lower.<br><b>How is 52 computed?</b> For each case, give the model every correct keyphrase that is in the list, up to five, and score that the normal way.</p></aside>
+  <aside><h3>Say (1 min)</h3><p>Each square represents roughly one percent of all editor phrases. Of 2,425 phrases, 1,319 are available to the classifier. Another 316 occurred too rarely and 790 never occurred in training. Click to show how that limits the score even if we always choose the best available labels.</p>
+  <h3>If asked</h3><p><b>Why does the ceiling differ from coverage?</b> Coverage counts individual phrases. For each case the best possible five predictions give twice the number of available hits, capped at five hits, divided by five plus the number of editor phrases. Averaging these case scores gives 52.04. This bound applies when AraBERT returns five labels.</p></aside>
 </section>
 
 <section class="slide" id="pickwrite" data-src="Real test case alcd_2030. AraBERT outputs from its test predictions.">
-  <h2>So we added a model that writes instead of picks</h2>
+  <h2>AraT5 can write phrases beyond the list</h2>
   <p class="ar" style="font-size:36px;color:var(--sub);margin-bottom:44px">مطالبة المدعي بإزالة السور المقام على الأرض المخصصة لمواقف السيارات بجوار سكنه وتمكينه من الارتفاق بها - صدور حكم سابق عن ذات طلبات المدعي ... أثره : عدم جواز نظر الدعوى ؛ لسبق الفصل فيها</p>
   <div class="row"><div class="col"><p style="margin-bottom:24px"><i class="sw c-bert"></i><b>AraBERT picks</b> <span class="sub">from 926 labels</span></p><div class="picks"></div></div>
   <div class="col"><p style="margin-bottom:24px"><i class="sw c-t5"></i><b>AraT5 writes</b> <span class="sub">one word piece at a time</span></p><div class="write ar" data-text="T5_2030"></div>
   <p class="sub" style="margin-top:40px">It can write a phrase that is not on any list. It can also write a phrase that does not exist.</p></div></div>
-  <aside><h3>Say (1 min 15)</h3><p>Same case, two ways of answering. AraBERT gives each of the 926 labels a probability and we take the top five. AraT5 reads the case and writes the keyphrases as text, separated by commas. The gain is freedom. The risk is the same freedom: nothing forces its phrase to be one an editor would use.</p>
-  <h3>If asked</h3><p><b>Why AraT5 and not GPT or a bigger LLM?</b> It is made for Arabic, small enough to train ourselves, and trains on the same data, so the comparison is fair. GLM-5 with a prompt scored 35.4 on validation, below AraBERT’s 38.7.<br><b>Why not mT5?</b> The AraT5 paper reports better results than mT5 on Arabic generation tasks.</p></aside>
+  <aside><h3>Say (1 min)</h3><p>The claimant wanted a wall removed. A prior ruling on the same request matters more for indexing than the wall itself. AraBERT assigns each label a probability. AraT5 generates the actual Arabic text, including the commas between phrases. Watch how the two produce their answers.</p>
+  <h3>If asked</h3><p><b>Why use a generator?</b> It can assemble a label that was too rare to make the list. It can also produce a plausible phrase that does not match the editor. We check those two possibilities separately.</p></aside>
 </section>
 
 <section class="slide" id="how" data-src="Model: UBC-NLP/AraT5v2-base-1024 (Nagoudi et al., 2022).">
   <h2>How AraT5 turns one case into a ranked list</h2>
   <svg viewBox="0 0 1700 640" style="flex:1" id="howsvg"></svg>
-  <aside><h3>Say (1 min 15)</h3><p>The encoder reads the case. The decoder writes. With beam search we keep the five best complete answers instead of one. Then we split them at the commas, remove repeats, and keep the order. That gives a ranked list we can score exactly like AraBERT’s.</p>
-  <h3>If asked</h3><p><b>What is beam search?</b> At each word piece, keep the five most likely partial answers instead of only the best one.<br><b>What does the model learn from?</b> The same pairs as AraBERT: case summary in, keyphrases out, with cross-entropy on each word piece.</p></aside>
+  <aside><h3>Say (1 min)</h3><p>The encoder reads the summary. The decoder predicts the next token at each step. Beam search keeps several candidate sequences. We evaluated two ways to read them. Take the highest scoring sequence alone, or visit the sequences in rank order and keep each normalized phrase the first time it appears.</p>
+  <h3>If asked</h3><p><b>How do you pick between them?</b> We use validation exact F1@5. A merged list can recover an extra phrase, but an extra wrong guess reduces precision. The separate combination experiment uses agreement across beams.</p></aside>
 </section>
 
 <section class="slide" id="lora" data-src="LoRA: Hu et al., 2022. Rank 16, alpha 32, dropout 0.1, on the attention and feed-forward layers.">
-  <h2>LoRA: train <span data-v="t5.pct"></span>% of the model and freeze the rest</h2>
+  <h2>LoRA updates <span data-v="t5.pct" data-f="two"></span>% of the parameters</h2>
   <svg viewBox="0 0 1700 470" id="lorasvg" style="height:470px"></svg>
-  <div class="row" style="margin-top:36px;flex:none"><p class="col"><span><b>Why.</b> We had one short training window. LoRA needs less memory and less time, and saves a small add-on file instead of a full copy of the model.</span></p>
+  <div class="row" style="margin-top:36px;flex:none"><p class="col"><span><b>Memory.</b> We only store gradients and optimizer states for the adapter weights. We can save the adapter separately.</span></p>
   <p class="col"><span><b>Why we tried it.</b> In a separate Arabic sarcasm assignment, LoRA came close to full fine-tuning on MARBERTv2. The gap for AraT5 on legal cases remains unknown.</span></p></div>
-  <aside><h3>Say (1 min 15)</h3><p>The original weights W stay frozen. Next to each one we add two thin matrices, A and B, and only those learn. Their product is a small correction to W. So we train under 7 million numbers instead of 374 million. In a separate assignment on Arabic sarcasm with MARBERTv2 we saw LoRA come very close to full fine-tuning, which is why we were comfortable choosing it. That is evidence from another task, not a result of this project.</p>
-  <h3>If asked</h3><p><b>What is the rank?</b> The width of A and B. Rank 16 means the correction can only change W in 16 directions.<br><b>Would full fine-tuning be better here?</b> Maybe. We did not test it, and it is the first thing on our future work list.<br><b>Why was AraBERT fully trained and AraT5 not?</b> AraBERT is smaller and was already done. So part of any gap between them could come from LoRA.</p></aside>
+  <aside><h3>Say (1 min)</h3><p>The original attention and feed-forward weights stay frozen. For each adapted matrix, two narrow matrices learn an update. Their inner dimension is the rank. This cuts the number of gradients and optimizer states we need to store. A separate Arabic sarcasm assignment with MARBERTv2 motivated this choice.</p>
+  <h3>If asked</h3><p><b>Can you isolate the effect of LoRA?</b> No. AraBERT used full fine-tuning. The models also differ in architecture, input limits and training objective. A direct test would fine-tune all AraT5 weights on the same cases and repeat both methods with several seeds.</p></aside>
 </section>
 
 <!--RESULTS-->
@@ -72,7 +73,7 @@ aside{display:none}</style></head><body><div id="stage">
       <p><b>Prior judgment</b> <span class="sub small">alcd_2030</span></p>
       <p class="sub small">Editor</p><div class="chips editor" lang="ar"></div>
       <p class="sub small">AraBERT’s top five</p><div class="chips predictions" lang="ar"></div>
-      <p>AraBERT ranks all three editor phrases first. The two extra predictions lower precision.</p>
+      <p>The first three predictions cover all editor phrases. The two extra predictions lower precision.</p>
     </div>
     <div class="col" data-case="alcd_530">
       <p><b>Potential harm</b> <span class="sub small">alcd_530</span></p>

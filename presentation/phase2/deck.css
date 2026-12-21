@@ -58,3 +58,7 @@ svg text{font-family:Figtree;fill:var(--sub);font-size:24px}
 #examples .col p:last-child{border-top:1px solid var(--line);padding-top:24px}
 #limits th,#limits td{text-align:left;width:50%;padding:26px 40px 26px 0;line-height:1.35}
 #limits th{color:var(--gold);font-weight:650}
+@media print{
+  .waffle i.a{background:var(--bert)}.waffle i.b{background:var(--t5)}.waffle i.c{background:#8B9B92}
+  .picks .chip.sel{background:var(--bert);color:#0E1814;font-weight:700}
+}

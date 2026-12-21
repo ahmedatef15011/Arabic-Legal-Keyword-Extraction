@@ -2,7 +2,7 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const get=p=>p.split('.').reduce((o,k)=>o?.[k.replace(/~/g,'.')],R);
 const f1=x=>Number(x).toFixed(1).replace('-','−'),sgn=x=>(x>0?'+':'')+f1(x);
-$$('[data-v]').forEach(e=>{const v=get(e.dataset.v);if(v==null)throw Error('missing '+e.dataset.v);e.textContent=e.dataset.f==='s'?sgn(v):e.dataset.f==='n'?v.toLocaleString('en'):f1(v)});
+$$('[data-v]').forEach(e=>{const v=get(e.dataset.v);if(v==null)throw Error('missing '+e.dataset.v);e.textContent=e.dataset.f==='two'?v.toFixed(2):e.dataset.f==='s'?sgn(v):e.dataset.f==='n'?v.toLocaleString('en'):f1(v)});
 // horizontal bars: data-bars='[["label","path","class"],...]' data-max
 $$('[data-bars]').forEach(e=>{const max=+e.dataset.max,w=+(e.dataset.w||900);e.classList.add('bars');
   e.innerHTML=JSON.parse(e.dataset.bars).map(([l,p,c],i)=>`<div>${l}</div><div class="barw"><div class="bar ${c}" style="width:${get(p)/max*w}px;transition-delay:${i*.12}s"></div><span>${f1(get(p))}</span></div>`).join('')});
@@ -21,7 +21,7 @@ function key(e){const k=e.key;if(['ArrowRight','ArrowDown','PageDown',' ','Enter
   else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();prev()}
   else if(k==='Home')show(0);else if(k==='End')show(slides.length-1);
   else if(k==='f'||k==='F')document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
-  else if(k==='s'||k==='S'){pw=open('','notes','width=980,height=760');presenter();pw.document.onkeydown=key}}
+  else if(k==='s'||k==='S'){pw=open('','notes','width=980,height=760');if(pw){presenter();pw.document.onkeydown=key}}}
 addEventListener('keydown',key);$('#stage').addEventListener('click',next);
 function presenter(){if(!pw||pw.closed)return;const s=slides[cur],n=slides[cur+1],m=t0?Math.floor((Date.now()-t0)/1000):0;
   pw.document.body.innerHTML=`<style>body{font:22px/1.5 sans-serif;background:#111;color:#eee;margin:28px}h3{color:#E3BC6A;margin:22px 0 6px}small{color:#aaa}</style><small>Slide ${cur+1}/${slides.length} · click ${step}/${steps(s)} · <span id=t>${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}</span> · next: ${n?($('h2',n)?.textContent||''):'end'}</small>${$('aside',s)?.innerHTML||''}`}

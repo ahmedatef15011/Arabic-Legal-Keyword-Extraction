@@ -1,0 +1,64 @@
+{
+  "encoder": "Omartificial-Intelligence-Space/GATE-AraBert-v1",
+  "revision": "c412cd4d9a7f8cb1c16b519a8c47ac9e89a83083",
+  "prefix": "",
+  "cases": 467,
+  "other_case_offsets": [
+    96,
+    157,
+    378,
+    412,
+    184,
+    394,
+    64,
+    134,
+    448,
+    333,
+    94,
+    111,
+    427,
+    137,
+    306,
+    192,
+    214,
+    38,
+    126,
+    62
+  ],
+  "joint_misses": 1436,
+  "harm_pair_cosine": 0.467,
+  "arabert": {
+    "SemP@5": 69.0,
+    "SemR@5": 69.718,
+    "SemF1@5": 68.278,
+    "other_case_SemF1@5": 34.533,
+    "joint_miss_mean_best_cosine": 0.45915
+  },
+  "arat5": {
+    "SemP@5": 74.972,
+    "SemR@5": 66.64,
+    "SemF1@5": 69.562,
+    "other_case_SemF1@5": 32.35,
+    "joint_miss_mean_best_cosine": 0.45898,
+    "minus_arabert": {
+      "mean": 1.284,
+      "ci95": [
+        0.187,
+        2.287
+      ]
+    }
+  },
+  "combined": {
+    "SemP@5": 70.417,
+    "SemR@5": 70.965,
+    "SemF1@5": 69.617,
+    "other_case_SemF1@5": 34.061,
+    "minus_arabert": {
+      "mean": 1.339,
+      "ci95": [
+        0.881,
+        1.82
+      ]
+    }
+  }
+}

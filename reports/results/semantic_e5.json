@@ -1,0 +1,64 @@
+{
+  "encoder": "intfloat/multilingual-e5-small",
+  "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "prefix": "query: ",
+  "cases": 467,
+  "other_case_offsets": [
+    96,
+    157,
+    378,
+    412,
+    184,
+    394,
+    64,
+    134,
+    448,
+    333,
+    94,
+    111,
+    427,
+    137,
+    306,
+    192,
+    214,
+    38,
+    126,
+    62
+  ],
+  "joint_misses": 1436,
+  "harm_pair_cosine": 0.9154,
+  "arabert": {
+    "SemP@5": 93.214,
+    "SemR@5": 93.538,
+    "SemF1@5": 93.342,
+    "other_case_SemF1@5": 86.48,
+    "joint_miss_mean_best_cosine": 0.88451
+  },
+  "arat5": {
+    "SemP@5": 94.555,
+    "SemR@5": 92.959,
+    "SemF1@5": 93.722,
+    "other_case_SemF1@5": 86.14,
+    "joint_miss_mean_best_cosine": 0.88686,
+    "minus_arabert": {
+      "mean": 0.38,
+      "ci95": [
+        0.131,
+        0.599
+      ]
+    }
+  },
+  "combined": {
+    "SemP@5": 93.553,
+    "SemR@5": 93.842,
+    "SemF1@5": 93.662,
+    "other_case_SemF1@5": 86.442,
+    "minus_arabert": {
+      "mean": 0.321,
+      "ci95": [
+        0.228,
+        0.415
+      ]
+    }
+  }
+}

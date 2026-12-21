@@ -2,7 +2,7 @@
 
 Given the summary of a Saudi court case, predict the keyphrases a legal editor would assign to it (`الموضوعات`), ordered from general to specific.
 
-About 90% of these keyphrases never appear word-for-word in the case text, so the task is **keyphrase assignment**: a multi-label choice from a learned keyphrase vocabulary. Extracting words from the text cannot reach most of them.
+The final phase compares a classifier with a fixed list, an Arabic text generator and a combination of both. The main measure is exact F1@5. Open the [offline presentation](presentation/phase2.html), [PDF backup](presentation/phase2.pdf) or [discussion guide](DONE.md).
 
 - **Project plan (overview, roadmap, risks): [`docs/project_plan.md`](docs/project_plan.md)**
 - Data, merging and cleaning: [`docs/data.md`](docs/data.md)
@@ -10,65 +10,60 @@ About 90% of these keyphrases never appear word-for-word in the case text, so th
 - Current progress: [`STATUS.md`](STATUS.md)
 - Processed dataset (private): [huggingface.co/datasets/BeastMaster62/arabic-legal-keyphrases](https://huggingface.co/datasets/BeastMaster62/arabic-legal-keyphrases), exported with `python -m src.export_hf --repo BeastMaster62/arabic-legal-keyphrases`
 
-## Pipeline
+## Final comparison
 
-| Step | Command | Output |
-|---|---|---|
-| 1. Merge and clean ALCD + Board of Grievances (10,489 cases) | `python -m src.build_dataset` | `data/processed/cases.parquet`, `reports/data_stats.json` |
-| 2. LLM silver labels (validation check, then BoG) | `python -m src.llm label --split val --model zai.glm-5`<br>`python -m src.llm label --source bog --model zai.glm-5` | `data/llm/label.jsonl` |
-| 3. LLM paraphrases of training cases | `python -m src.llm paraphrase --model zai.glm-5` | `data/llm/paraphrase.jsonl` |
-| 4. Main model: AraBERT multi-label (pretrained Arabic transformer, fine-tuned) | `python -m src.train_bert --variant {gold,silver,augmented}` | `models/`, `reports/results/bert-base-arabertv02_<variant>.json` |
+We chose the checkpoint, decoding rule and combination weight on 466 validation cases. The 467 test cases have editor references. The table shows percentages or scores on a 100-point scale, averaged over cases.
 
-AraBERT (`aubmindlab/bert-base-arabertv02`) reads the case summary (first 256 sub-words) and outputs one probability per keyphrase in the vocabulary (keyphrases used at least 5 times in training). The top 5 are the prediction. Loss: binary cross-entropy weighted towards rare keyphrases; early stopping on validation F1@5.
+| System | Exact F1@5 | Word-overlap F1@5 | Precision@5 | Recall@5 | Exact F1@3 |
+|---|---:|---:|---:|---:|---:|
+| AraBERT | 38.06 | 43.35 | 38.42 | 42.27 | 40.47 |
+| AraT5, best beam | 38.86 | 47.96 | 45.14 | 36.82 | 38.94 |
+| Combined | 38.68 | 45.12 | 39.06 | 42.93 | 40.83 |
 
-`src/train_bilstm.py` (a BiLSTM trained from scratch, same labels and metrics) is ready but was not run; it is future work.
+AraT5 led on exact F1@5 by 0.80 points over AraBERT. The paired 95% interval [−0.95, +2.40] includes zero. The word-overlap gain was 4.60 points [+2.98, +6.15]. Paired differences use unrounded case scores. Combined exact F1@5 gained 0.62 [+0.05, +1.23] over AraBERT. These intervals use 2,000 paired case resamples and do not capture training variability.
 
-Training variants:
-- **gold**: ALCD human labels only.
-- **silver**: gold plus BoG cases labelled by the LLM.
-- **augmented**: silver plus one LLM paraphrase per training case.
+AraT5 returned fewer than five phrases in 317 cases. Its 1,807 predictions included 755 in-list matches, 22 rare matches and 10 matches never seen in training. AraBERT returned 2,335 phrases and matched 897. Scores use the actual number returned up to the cutoff, which matters when comparing precision. See [paired scores](reports/results/combined.json) and [hit counts](reports/results/coverage_hits.json).
 
-Validation and test are always ALCD human labels.
+## What changes when wording differs?
 
-## Evaluation (`src/metrics.py`)
+Exact scoring compares normalized Arabic phrases. Partial scoring gives each prediction the best token F1 among unused editor phrases. It rewards overlap even when a qualifier changes the meaning.
 
-The scores are Precision, Recall and F1 at 3 and 5 predicted keyphrases, averaged over cases:
-- **Exact**: a predicted keyphrase counts only if it matches a gold keyphrase after normalization.
-- **Partial**: a predicted keyphrase gets credit for the words it shares with a gold keyphrase.
+As an exploratory check, we adapted [KPEval](https://aclanthology.org/2024.findings-acl.117/) with two frozen encoders. For each prediction take its highest cosine similarity to any reference, then average. Reverse the direction for recall. Take the harmonic mean per case and average across cases. Similarities are clipped to [0, 1]. The same phrase can be the nearest match more than once. No threshold turns similarity into correctness.
 
-Every gold keyphrase counts, including ones the model can never predict because they are outside its vocabulary. `gold_in_vocab_pct` reports how many of the gold keyphrases are inside the vocabulary.
+| SemF1@5 encoder | AraBERT | AraT5 | Combined | AraT5 minus AraBERT (95% interval) | AraT5 against other cases |
+|---|---:|---:|---:|---:|---:|
+| [GATE-AraBERT](reports/results/semantic_gate.json) | 68.28 | 69.56 | 69.62 | +1.28 [+0.19, +2.29] | 32.35 |
+| [Multilingual E5](reports/results/semantic_e5.json) | 93.34 | 93.72 | 93.66 | +0.38 [+0.13, +0.60] | 86.14 |
 
-## Results (test set, 467 ALCD cases with human keyphrases)
+Compare systems within a row. We shifted the reference lists by 20 nonzero offsets to measure background similarity. E5 assigned a cosine of 0.9154 to انتفاء الضرر and الضرر الاحتمالي despite the distinction between absence of harm and potential harm. On the 1,436 editor phrases neither standalone system matched exactly, GATE gave mean nearest similarities of 0.45915 for AraBERT and 0.45898 for AraT5. There is little evidence here that generation rescued the meaning of those shared misses. Human judgments are still needed.
 
-| AraBERT trained on | Training rows | Keyphrase vocabulary | Test keyphrases inside vocabulary | F1@5 exact | F1@5 partial | F1@3 exact | P@3 exact |
-|---|---|---|---|---|---|---|---|
-| gold | 2,171 | 280 | 48.2% | 36.5 | 40.7 | 39.2 | 51.8 |
-| **silver** | 9,556 | 926 | 54.4% | **38.1** | **43.4** | **40.4** | **52.7** |
-| augmented | 19,112 | 1,728 | 58.5% | 36.2 | 42.9 | 37.8 | 49.5 |
-| *GLM-5 labeller (validation set, reference)* | few-shot prompt | – | – | 35.4 | 44.9 | 38.2 | 50.1 |
+## Training data comparison
 
-**Final model: AraBERT trained on silver.**
+| AraBERT training set | Rows | Labels | Exact F1@5 | Partial F1@5 |
+|---|---:|---:|---:|---:|
+| Editor labels | 2,171 | 280 | 36.47 | 40.73 |
+| Editor + LLM labels | 9,556 | 926 | 38.06 | 43.35 |
+| Editor + LLM labels + paraphrases | 19,112 | 1,728 | 36.21 | 42.86 |
 
-## Findings
+The second run added 7,385 Board of Grievances cases labeled by GLM-5. The paraphrase run also changed the vocabulary, so it cannot isolate the effect of wording. The new comparison kept Editor + LLM labels throughout.
 
-1. **The keyphrases are assigned, not extracted.** About 90% of ALCD keyphrases do not appear in the case text, so we treated the task as choosing keyphrases from a vocabulary (multi-label classification), as done for legal descriptors in EURLEX57K (Chalkidis et al., 2019).
-2. **Gold alone is too small.** With 2,171 training cases only 280 keyphrases occur 5 or more times, and these cover only 48% of the keyphrases in the test set. Whatever the model, more than half of the answers are out of reach.
-3. **LLM labels help (silver).** We added 7,385 cases from the same court (BoG) and had GLM-5 label them, after checking its labels against the human ones on the validation set (F1@5 35.4). Training on these noisy labels improved every score: +1.6 F1@5 exact, +2.7 partial. The vocabulary grew to 926 keyphrases (54% of test keyphrases). AraBERT ends up better than the LLM that labelled its data (38.7 vs 35.4, both on validation).
-4. **LLM paraphrases do not help (augmented).** One paraphrase per case doubled the data but lowered the scores (−1.9 F1@5 exact vs silver). A likely reason: each copy counts its keyphrases twice, so rare keyphrases cross the 5-use threshold and the vocabulary grows to 1,728 labels; the 802 added ones each have only 3–4 real examples. More data of the same text adds noise labels, not new information.
-5. **Partial match is always higher than exact** (43.4 vs 38.1 for silver): many wrong predictions share words with the correct keyphrase (e.g. a more general or more specific form of the same topic).
-6. **The silver gain is not test-set luck.** A paired bootstrap over the 467 test cases (2,000 resamples, `python -m src.evaluate`, `reports/results/bootstrap_test.json`) gives silver − gold = +1.6 F1@5 exact, 95% CI [+0.5, +2.7]; augmented − silver = −1.9, CI [−3.0, −0.8]. This covers test-set sampling only, not training randomness (one seed).
-7. **Some ALCD keyphrases are corrupted.** 14 test cases (3%), 56 gold training cases and 9 vocabulary labels contain fragments of the judgment text instead of keyphrases (`ه`, `في`, `وتاريخ`, `لعام ه ...`). Without those 14 test cases the scores rise slightly (silver 38.8 / 44.2) and the ranking is unchanged. Cleaning them out and retraining is planned for Phase 2.
+## How the systems work
 
-Notes: the silver run stopped at its 25-epoch limit with the best validation score at epoch 24, so it may improve slightly with more epochs. All runs use seed 42 (one run each).
+- AraBERT assigns probabilities to phrases used at least five times in training. A fixed list of 926 covers 1,319 of 2,425 editor phrases. A perfect five-label picker reaches at most 52.04 exact F1@5. See [coverage](reports/results/coverage.json).
+- AraT5v2 generates comma-separated phrases. LoRA trained 6,782,976 of 374,291,712 parameters. At epoch 14, the best beam scored 39.73 validation exact F1@5 and merged beams scored 36.31. The best beam won. [Training history](reports/results/arat5v2_lora_silver.json) and [restart details](DECISIONS.md).
+- The combination adds 0.15 times the fraction of beams containing a phrase to its saved top-ten AraBERT probability, using zero for absent candidates. Validation exact F1@5 reached 39.71.
 
-## Future work
-- Generate keyphrases with AraT5 (Nagoudi et al., 2022) to reach keyphrases outside the vocabulary (the remaining ~46%).
-- Compare with a non-pretrained model (BiLSTM, `src/train_bilstm.py`) to measure the effect of Arabic pretraining.
-- Try a legal-domain model (AraLegal-BERT).
+## Reproduction
 
-## Setup
+Build the offline deck with `python presentation/phase2/build.py`. It reads existing JSON and fonts. No model is required. Use the arrow keys to navigate, S for speaker notes and F for fullscreen.
 
-Python 3.14 on Linux with an NVIDIA GPU (RTX 4060 8 GB tested). The exact versions used are in `requirements-lock.txt`.
+The [training notebook](notebooks/train_arat5_colab.ipynb) documents the Colab workflow. The final run used the CLI and stopped manually after 17 completed epochs. The repository checkpoint is the earlier starting point. Running the notebook again would train a new continuation. The published scores need no rerun.
+
+On Colab with the prepared corpus, `python -m src.combine` and `python -m src.coverage_hits` analyze saved outputs. For the optional similarity check, install `sentence-transformers==5.7.0` in a separate Colab session and run `python -m src.semantic_eval`. It needs only the [saved prediction lists](reports/results/predictions_combined.json) and downloads the two evaluation encoders to that runtime. No fine-tuning occurs.
+
+## Original Phase 1 setup
+
+Python 3.14 on Linux with an NVIDIA GPU (RTX 4060 8 GB tested). The local environment is documented in `requirements-lock.txt`.
 
 ```sh
 python -m venv .venv
@@ -80,11 +75,3 @@ Raw data is in `data/raw/`:
 - `bog.xlsx`: the Board of Grievances corpus, from github.com/0marTarek/Arabic-legal-Summarization-and-classification.
 
 The LLM steps read `BEDROCK_BASE_URL` and `BEDROCK_API_KEY` (or `GEMINI_API_KEY`) from `.env`, which is not tracked by git.
-
-With 8 GB of VRAM shared with other apps, train AraBERT in low-memory mode:
-
-```sh
-PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python -m src.train_bert --variant gold --low-mem --batch-size 8 --accum 2
-```
-
-The first Phase 1 attempt, which was rejected, is kept on the branch `phase1-v1`.

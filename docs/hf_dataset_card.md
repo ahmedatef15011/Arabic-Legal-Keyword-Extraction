@@ -46,7 +46,7 @@ Both sources come from the same court. Please cite both papers if you use this d
 
 ## Splits
 
-- **train** ({train}): {alcd} ALCD cases with human keyphrases + {bog} BoG cases with LLM keyphrases (`label_origin` = `human` or `llm`). Use only the `human` rows for the "gold" setting.
+- **train** ({train}): {alcd} ALCD cases with human keyphrases + {bog} BoG cases with LLM keyphrases (`label_origin` = `human` or `llm`). Use only the `human` rows for the "Editor labels" setting.
 - **validation** / **test**: ALCD only, human keyphrases only. The split is by groups of near-duplicate cases, so copies of one case never appear in two splits.
 
 ## Building steps

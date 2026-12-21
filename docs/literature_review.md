@@ -6,7 +6,7 @@ A literature review summarizes what earlier work did on the same problem, what w
 
 | # | Paper | What it did | What we take from it |
 |---|---|---|---|
-| 1 | Zarbah, Wali & Alahmadi (2026). *Legal case documents: A comprehensive dataset for Arabic NLP research and applications.* Data in Brief. [doi:10.1016/j.dib.2025.112429](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12860909/) | **ALCD**: 3,170 Saudi Board of Grievances cases, 47 categories; each has a summary, full text, keywords and a category. | Our gold data. Its keywords are written by editors, not copied from the text, so the task is *assignment* rather than *extraction*. |
+| 1 | Zarbah, Wali & Alahmadi (2026). *Legal case documents: A comprehensive dataset for Arabic NLP research and applications.* Data in Brief. [doi:10.1016/j.dib.2025.112429](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12860909/) | **ALCD**: 3,170 Saudi Board of Grievances cases, 47 categories; each has a summary, full text, keywords and a category. | Our editor-labelled data. Its keywords are written by editors, not copied from the text, so the task is *assignment* rather than *extraction*. |
 | 2 | Sayed, Aboutabl & Ghoneim (2025). *Bridging the Gap in Arabic Legal NLP: A Novel Large-Scale Corpus and Benchmark for Domain-Adapted Summarisation & Classification.* Data (MDPI). [doi:10.3390/data11070154](https://www.citedrive.com/en/discovery/bridging-the-gap-in-arabic-legal-nlp-a-novel-large-scale-corpus-and-benchmark-for-domain-adapted-summarisation-classification/) | 9,699 cases from the same court (Board of Grievances) with facts, reasons, summary and category; benchmarks summarization and classification. | Our extra data. Same court and writing style as ALCD, which makes merging valid, but it has **no keyphrases**, so we must label it (group 4). |
 | 3 | Al-Qurishi, AlQaseemi & Souissi (2022). *AraLegal-BERT: A pretrained language model for Arabic legal text.* NLLP Workshop. [ACL Anthology](https://aclanthology.org/2022.nllp-1.31) | BERT pretrained on Arabic legal text; beats general Arabic BERTs on legal tasks, including a keyword task built on ~8K legal documents. | Shows that fine-tuned BERT works for Arabic legal keywords; that a legal-domain model helps is a candidate for future work. |
 
@@ -30,9 +30,9 @@ A literature review summarizes what earlier work did on the same problem, what w
 
 | # | Paper | What it did | What we take from it |
 |---|---|---|---|
-| 10 | Wang et al. (2021). *Want To Reduce Labeling Cost? GPT-3 Can Help.* Findings of EMNLP. [aclanthology.org/2021.findings-emnlp.354](https://aclanthology.org/2021.findings-emnlp.354) | GPT-3 labels cost 50–96% less than human labels for the same downstream performance; mixing LLM and human labels works best. | Justifies **silver labels**: an LLM labels the 7,385 BoG cases, mixed with ALCD gold. |
+| 10 | Wang et al. (2021). *Want To Reduce Labeling Cost? GPT-3 Can Help.* Findings of EMNLP. [aclanthology.org/2021.findings-emnlp.354](https://aclanthology.org/2021.findings-emnlp.354) | GPT-3 labels cost 50–96% less than human labels for the same downstream performance; mixing LLM and human labels works best. | Justifies **LLM labels**: an LLM labels the 7,385 BoG cases, mixed with ALCD gold. |
 | 11 | Gilardi, Alizadeh & Kubli (2023). *ChatGPT outperforms crowd workers for text-annotation tasks.* PNAS. [doi:10.1073/pnas.2305016120](https://pmc.ncbi.nlm.nih.gov/articles/PMC10372638) | ChatGPT annotations beat crowd workers on accuracy and agreement, at ~30× lower cost. | Supports LLM annotation, but performance varies by task, so we **validate** the LLM against human labels before using it. |
-| 12 | Dai et al. (2023). *AugGPT: Leveraging ChatGPT for Text Data Augmentation.* [arXiv:2302.13007](https://arxiv.org/abs/2302.13007) | Paraphrases training sentences with ChatGPT; beats older augmentation methods on few-shot classification. | Justifies the **augmented** variant: one LLM paraphrase per training case, train split only. |
+| 12 | Dai et al. (2023). *AugGPT: Leveraging ChatGPT for Text Data Augmentation.* [arXiv:2302.13007](https://arxiv.org/abs/2302.13007) | Paraphrases training sentences with ChatGPT; beats older augmentation methods on few-shot classification. | Justifies the **paraphrases** variant: one LLM paraphrase per training case, train split only. |
 
 ## Gap and how this project fills it
 
@@ -40,7 +40,7 @@ A literature review summarizes what earlier work did on the same problem, what w
 - Multi-label assignment with BERT works for legal descriptors in English (paper 5), but has not been tested on Arabic legal keyphrases (ALCD only came out in 2026).
 - Only ~3K Arabic cases have human keyphrases. LLM labelling and paraphrasing (papers 10–12) can scale the data, but their value for Arabic legal text is untested.
 
-**This project:** fine-tune AraBERT for multi-label keyphrase assignment on ALCD, enlarged with same-court BoG cases labelled by an LLM (checked against human labels) and LLM paraphrases. Every model is tested on held-out human labels, comparing gold, silver and augmented training data.
+**This project:** fine-tune AraBERT for multi-label keyphrase assignment on ALCD, enlarged with same-court BoG cases labelled by an LLM (checked against human labels) and LLM paraphrases. Every model is tested on held-out human labels, comparing three training sets (Editor labels, Editor + LLM labels, Editor + LLM labels + paraphrases).
 
 ## What our results say about this literature
 
@@ -50,4 +50,4 @@ A literature review summarizes what earlier work did on the same problem, what w
 | Multi-label BERT works for legal descriptors (paper 5) | Works for Arabic too: F1@5 38.1 exact, P@3 52.7. |
 | LLM labels can replace part of the human labelling (papers 10, 11) | Confirmed: adding 7,385 GLM-5-labelled cases raised F1@5 from 36.5 to 38.1, and the model beat the LLM itself (35.4). |
 | LLM paraphrasing improves classifiers (paper 12) | **Not confirmed** here: F1@5 fell to 36.2. AugGPT tested few-shot sentence classification; with a keyphrase vocabulary built from counts, duplicated cases inflate the vocabulary with rare labels. |
-| Generation handles absent keyphrases (papers 4, 9) | Still needed: even with silver, 46% of test keyphrases are outside the vocabulary. Future work: AraT5. |
+| Generation handles absent keyphrases (papers 4, 9) | Still needed: even with the LLM-labelled cases, 46% of test keyphrases are outside the vocabulary. Future work: AraT5. |

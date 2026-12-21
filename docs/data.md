@@ -54,7 +54,7 @@ Both files are mapped to one table: `id, source, summary, text, keyphrases, labe
 | Validation | 466 | 0 | 466 |
 | Test | 467 | 0 | 467 |
 
-## LLM labelling of BoG ("silver" labels) — `src/llm.py label`
+## LLM labelling of BoG — `src/llm.py label`
 - Model: `zai.glm-5` (GLM-5, via AWS Bedrock). When a batch fails, the fallback is `moonshotai.kimi-k2.5`. Each output row records the model that produced it.
 - Prompt (Arabic): write 3–7 keyphrases from general to specific, in ALCD's style. The prompt gives:
   - **controlled vocabulary**: the 300 most frequent ALCD training keyphrases, to reuse when they fit;
@@ -63,7 +63,7 @@ Both files are mapped to one table: `id, source, summary, text, keyphrases, labe
 - **Quality check:** the same procedure labelled all 466 validation cases and was scored against the human labels: F1@5 **35.4** exact / **44.9** partial, P@3 50.1 (`reports/results/llm_annotator_val.json`). These labels are noisy but useful. Validation labels are never used for training.
 - Coverage: 7,385 of 7,385 BoG cases labelled (`data/llm/label.jsonl`).
 
-## LLM paraphrasing ("augmented") — `src/llm.py paraphrase`
+## LLM paraphrasing — `src/llm.py paraphrase`
 - One Arabic paraphrase per training case (ALCD + BoG train). The prompt asks for different wording and sentence order while keeping the facts, parties, claims, ruling and legal terms unchanged, adding or removing nothing and keeping a similar length.
 - A paraphrase keeps the keyphrases of its original case and is used for training only (`id` + `_para`).
 
@@ -71,6 +71,6 @@ Both files are mapped to one table: `id, source, summary, text, keyphrases, labe
 
 | Variant | Training data | Validation / test |
 |---|---|---|
-| gold | ALCD train (human labels) | ALCD (human) |
-| silver | gold + BoG with LLM labels | ALCD (human) |
-| augmented | silver + paraphrases | ALCD (human) |
+| Editor labels (`gold`) | ALCD train (human labels) | ALCD (human) |
+| Editor + LLM labels (`silver`) | the above + BoG with LLM labels | ALCD (human) |
+| Editor + LLM labels + paraphrases (`augmented`) | the above + one paraphrase per case | ALCD (human) |

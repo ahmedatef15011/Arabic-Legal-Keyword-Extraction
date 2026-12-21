@@ -1,0 +1,339 @@
+{
+  "weight": 0.15,
+  "val_f1@5_by_weight": {
+    "0": 38.72,
+    "0.05": 39.26,
+    "0.1": 39.45,
+    "0.15": 39.71,
+    "0.2": 39.67,
+    "0.3": 39.67,
+    "0.4": 39.6,
+    "0.5": 39.55,
+    "0.75": 39.23,
+    "1": 38.85,
+    "1.5": 38.73,
+    "2": 38.15,
+    "3": 37.77,
+    "5": 37.39
+  },
+  "arat5_decoding": "best_beam",
+  "test": {
+    "arabert": {
+      "exact": {
+        "P@3": 52.75,
+        "R@3": 35.97,
+        "F1@3": 40.47,
+        "P@5": 38.42,
+        "R@5": 42.27,
+        "F1@5": 38.06
+      },
+      "partial": {
+        "P@3": 59.19,
+        "R@3": 40.31,
+        "F1@3": 45.41,
+        "P@5": 43.83,
+        "R@5": 48.19,
+        "F1@5": 43.35
+      }
+    },
+    "arat5": {
+      "exact": {
+        "P@3": 52.25,
+        "R@3": 33.61,
+        "F1@3": 38.94,
+        "P@5": 45.14,
+        "R@5": 36.82,
+        "F1@5": 38.86
+      },
+      "partial": {
+        "P@3": 61.42,
+        "R@3": 39.56,
+        "F1@3": 45.8,
+        "P@5": 55.9,
+        "R@5": 45.46,
+        "F1@5": 47.96
+      }
+    },
+    "combined": {
+      "exact": {
+        "P@3": 53.1,
+        "R@3": 36.36,
+        "F1@3": 40.83,
+        "P@5": 39.06,
+        "R@5": 42.93,
+        "F1@5": 38.68
+      },
+      "partial": {
+        "P@3": 60.08,
+        "R@3": 41.15,
+        "F1@3": 46.25,
+        "P@5": 45.53,
+        "R@5": 50.19,
+        "F1@5": 45.12
+      }
+    }
+  },
+  "test_f1_exact_by_k": {
+    "arabert": [
+      26.48,
+      37.05,
+      40.47,
+      39.04,
+      38.06
+    ],
+    "arat5": [
+      27.24,
+      36.51,
+      38.94,
+      39.13,
+      38.86
+    ],
+    "combined": [
+      27.68,
+      37.85,
+      40.83,
+      40.29,
+      38.68
+    ]
+  },
+  "minus_arabert": {
+    "arat5 (exact)": {
+      "mean": 0.8,
+      "ci95": [
+        -0.95,
+        2.4
+      ]
+    },
+    "arat5 (partial)": {
+      "mean": 4.6,
+      "ci95": [
+        2.98,
+        6.15
+      ]
+    },
+    "combined (exact)": {
+      "mean": 0.62,
+      "ci95": [
+        0.05,
+        1.23
+      ]
+    },
+    "combined (partial)": {
+      "mean": 1.77,
+      "ci95": [
+        1.22,
+        2.38
+      ]
+    }
+  },
+  "clean_test": {
+    "arabert": {
+      "exact": 38.75,
+      "partial": 44.16
+    },
+    "arat5": {
+      "exact": 39.81,
+      "partial": 49.0
+    },
+    "combined": {
+      "exact": 39.34,
+      "partial": 45.95
+    }
+  },
+  "found_in_top5": {
+    "availability": {
+      "arabert": {
+        "in AraBERT's list": {
+          "n": 1319,
+          "found_pct": 68.0
+        },
+        "in training, under 5 uses": {
+          "n": 316,
+          "found_pct": 0.0
+        },
+        "never in training": {
+          "n": 790,
+          "found_pct": 0.0
+        }
+      },
+      "arat5": {
+        "in AraBERT's list": {
+          "n": 1319,
+          "found_pct": 57.2
+        },
+        "in training, under 5 uses": {
+          "n": 316,
+          "found_pct": 7.0
+        },
+        "never in training": {
+          "n": 790,
+          "found_pct": 1.3
+        }
+      },
+      "combined": {
+        "in AraBERT's list": {
+          "n": 1319,
+          "found_pct": 68.2
+        },
+        "in training, under 5 uses": {
+          "n": 316,
+          "found_pct": 2.5
+        },
+        "never in training": {
+          "n": 790,
+          "found_pct": 0.5
+        }
+      }
+    },
+    "training_frequency": {
+      "arabert": {
+        "0-4": {
+          "n": 1106,
+          "found_pct": 0.0
+        },
+        "100+": {
+          "n": 773,
+          "found_pct": 82.1
+        },
+        "20-99": {
+          "n": 320,
+          "found_pct": 62.2
+        },
+        "5-19": {
+          "n": 226,
+          "found_pct": 27.9
+        }
+      },
+      "arat5": {
+        "0-4": {
+          "n": 1106,
+          "found_pct": 2.9
+        },
+        "100+": {
+          "n": 773,
+          "found_pct": 73.1
+        },
+        "20-99": {
+          "n": 320,
+          "found_pct": 47.8
+        },
+        "5-19": {
+          "n": 226,
+          "found_pct": 16.4
+        }
+      },
+      "combined": {
+        "0-4": {
+          "n": 1106,
+          "found_pct": 1.1
+        },
+        "100+": {
+          "n": 773,
+          "found_pct": 82.7
+        },
+        "20-99": {
+          "n": 320,
+          "found_pct": 62.5
+        },
+        "5-19": {
+          "n": 226,
+          "found_pct": 27.0
+        }
+      }
+    },
+    "position": {
+      "arabert": {
+        "1": {
+          "n": 467,
+          "found_pct": 79.9
+        },
+        "2": {
+          "n": 454,
+          "found_pct": 54.2
+        },
+        "3": {
+          "n": 413,
+          "found_pct": 34.6
+        },
+        "4": {
+          "n": 325,
+          "found_pct": 16.3
+        },
+        "5+": {
+          "n": 766,
+          "found_pct": 10.7
+        }
+      },
+      "arat5": {
+        "1": {
+          "n": 467,
+          "found_pct": 76.9
+        },
+        "2": {
+          "n": 454,
+          "found_pct": 47.1
+        },
+        "3": {
+          "n": 413,
+          "found_pct": 29.5
+        },
+        "4": {
+          "n": 325,
+          "found_pct": 13.5
+        },
+        "5+": {
+          "n": 766,
+          "found_pct": 6.3
+        }
+      },
+      "combined": {
+        "1": {
+          "n": 467,
+          "found_pct": 80.7
+        },
+        "2": {
+          "n": 454,
+          "found_pct": 55.1
+        },
+        "3": {
+          "n": 413,
+          "found_pct": 34.9
+        },
+        "4": {
+          "n": 325,
+          "found_pct": 17.5
+        },
+        "5+": {
+          "n": 766,
+          "found_pct": 11.0
+        }
+      }
+    }
+  },
+  "cases": {
+    "arabert": {
+      "some": 375,
+      "none": 55,
+      "all": 37
+    },
+    "arat5": {
+      "some": 368,
+      "all": 29,
+      "none": 70
+    },
+    "combined": {
+      "some": 377,
+      "all": 39,
+      "none": 51
+    }
+  },
+  "wrong_predictions_sharing_a_word_pct": {
+    "arabert": 34.6,
+    "arat5": 46.1,
+    "combined": 39.6
+  },
+  "arat5_phrases_never_in_training": {
+    "n": 176,
+    "correct": 10
+  }
+}

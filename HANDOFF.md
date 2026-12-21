@@ -1,5 +1,7 @@
 # Phase 2 handoff (2026-12-21, 18:40 Cairo)
 
+> **Archived training plan.** Phase 2 is complete. Start with [DONE.md](DONE.md) for the results and [README.md](README.md) for setup. Use the current main branch. The training steps below are historical.
+
 Phase 2 is the final phase. The presentation is **Tuesday 2026-12-22, 10:40 Cairo**: 15 minutes plus 15 minutes of questions. Freeze all numbers by 08:00.
 
 ## Goal
@@ -19,7 +21,7 @@ Checked: resuming on a tiny model, the checkpoint's names and shapes against the
 
 ## Steps
 1. **Train.** Open the notebook in Colab with a GPU and run all cells:
-   https://colab.research.google.com/github/ahmedatef15011/Arabic-Legal-Keyword-Extraction/blob/phase2-arat5/notebooks/train_arat5_colab.ipynb
+   https://colab.research.google.com/github/ahmedatef15011/Arabic-Legal-Keyword-Extraction/blob/main/notebooks/train_arat5_colab.ipynb
    At most 16 more epochs, about 4 hours on a T4. It ends with `results.zip`.
 2. **Add the results.** Unzip into `reports/results/`, commit, push to `phase2-arat5`.
 3. **Finish the deck** (`presentation/phase2/`; `python presentation/phase2/build.py` writes the single offline file `presentation/phase2.html`).
